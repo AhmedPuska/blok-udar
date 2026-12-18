@@ -1,17 +1,22 @@
 {
-  "name": "Znanje kviz",
-  "short_name": "Znanje kviz",
-  "description": "Islamski kviz i učenje: osnove islama, 99 Allahovih imena i hadisi iz Buharije i Muslima.",
-  "lang": "bs",
+  "name": "Blok udar",
+  "short_name": "Blok udar",
+  "description": "Slagalica s blokovima: popuni redove i kolone, skupljaj bodove, osvajaj medalje i takmiči se na rang listi.",
+  "id": "./",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#0e5a47",
-  "theme_color": "#0e5a47",
+  "background_color": "#1b2030",
+  "theme_color": "#1b2030",
+  "lang": "bs",
+  "categories": ["games", "puzzle"],
   "icons": [
     {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
     {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
-    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+    {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ],
+  "screenshots": [
+    {"src": "screenshot.png", "sizes": "780x1688", "type": "image/png", "form_factor": "narrow", "label": "Blok udar"}
   ]
 }

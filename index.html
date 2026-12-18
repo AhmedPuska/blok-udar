@@ -3,487 +3,522 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Znanje kviz</title>
-<meta name="claude:search" content="Edukativna igra-kviz na bosanskom jeziku s islamskim pitanjima o Kur'anu, poslanicima i šartima islama. Igrač bira između učenja kroz kartice i kviza na vrijeme s bodovima, nizom tačnih odgovora i najboljim rezultatom. Uz svaki odgovor naveden je izvor (sura i ajet ili broj hadisa). Smaragdno-zelena tema s geometrijskim uzorkom; Uključuje 99 Allahovih imena (Esmaul-husna) sa značenjima i kviz hadisa iz Buharije i Muslima; nalik na trivia ili quiz igru. Ima takmičarski način za više igrača na jednom uređaju, na smjenu, s rang listom.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#1b2030">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#0e5a47">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
+<title>Blok udar</title>
+<meta name="claude:search" content="Puzzle game in the style of Block Blast: drag colourful block pieces onto an 8×8 board and fill rows or columns to clear them. Endless score mode: the pieces get bigger and more awkward as your score climbs, and the game ends when no piece fits. Dark housing with bright, high-contrast blocks, sound, an undo and a piece swap per game, a daily goal with streaks, medals, unlockable colour themes, statistics, an optional online leaderboard and a saved game in progress.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fbf8f1,#0a1f19);--ink:light-dark(#13241f,#eef4f0);--mut:light-dark(#4d5f59,#a9bdb5);--em:#0e5a47;--em2:light-dark(#e3efe9,#123a30);--gold:#d99a2b;--card:light-dark(#fff,#112c24);--line:light-dark(#d9e3de,#1f4438);--ok:#1c8a5a;--bad:#c2412d}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:dark;--bg:#1b2030;--hud:#0f121c;--brd:#0b0d15;--cell:#232838;--ink:#f3f5fb;--mut:#9aa3bd;--y:#ffd60a;--bw:max(280px,min(92vw,440px,calc(100dvh - 300px)))}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Readex Pro",system-ui,sans-serif;overflow-x:clip}
-header{background:var(--em);color:#fff;position:relative;overflow:hidden}
-header svg.pat{position:absolute;inset:0;width:100%;height:100%;opacity:.16}
-.wrap{max-width:900px;margin:0 auto;padding:0 18px;position:relative}
-header .wrap{padding-block:26px 22px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
-h1{font-size:clamp(30px,6vw,46px);line-height:1.05;margin:0;font-weight:700}
-header p{margin:6px 0 0;color:#d5e9e0;max-width:46ch}
-.best{background:rgba(255,255,255,.12);border-radius:14px;padding:10px 16px;text-align:center}
-.best b{display:block;font-size:28px;color:var(--gold);line-height:1.1}
-nav{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
-button{font:inherit;cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:10px 18px}
-button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.tab{background:var(--em2);color:var(--ink);font-weight:500}
-.tab[aria-pressed=true]{background:var(--em);color:#fff}
-.tab:disabled{opacity:.5;cursor:not-allowed}
-.pri{background:var(--gold);color:#1d1404;font-weight:700;font-size:17px}
-main{padding-bottom:40px}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,4vw,32px)}
-.hud{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
-.pill{background:var(--em2);border-radius:999px;padding:6px 14px;font-weight:500;font-size:15px}
-.pill.g{background:var(--gold);color:#1d1404}
-.timer{height:8px;background:var(--em2);border-radius:9px;overflow:hidden;margin-bottom:20px}
-.timer i{display:block;height:100%;background:var(--em);transition:width .25s linear}
-.q{font-size:clamp(21px,3.6vw,28px);line-height:1.25;font-weight:700;margin:0 0 20px}
-.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px}
-.opt{background:var(--bg);color:var(--ink);border:2px solid var(--line);text-align:start;font-size:17px;padding:14px 16px}
-.opt:hover:not(:disabled){border-color:var(--em)}
-.opt.ok{background:var(--ok);border-color:var(--ok);color:#fff}
-.opt.bad{background:var(--bad);border-color:var(--bad);color:#fff}
-.opt:disabled{cursor:default}
-.exp{margin-top:18px;border-inline-start:4px solid var(--gold);padding:10px 14px;background:var(--em2);border-radius:0 12px 12px 0}
-.src{color:var(--mut);font-size:14px;margin-top:4px}
-.row{display:flex;justify-content:flex-end;margin-top:16px}
-.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin:18px 0}
-.cat{background:var(--bg);border:2px solid var(--line);color:var(--ink);text-align:start;padding:16px}
-.cat b{display:block;font-size:18px}.cat span{color:var(--mut);font-size:14px}
-.cat[aria-pressed=true]{border-color:var(--em);background:var(--em2)}
-.cat:disabled{opacity:.55;cursor:not-allowed}
-.names{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:8px;margin-top:14px}
-.names div{border:1px solid var(--line);border-radius:12px;padding:8px 12px}.names small{color:var(--mut)}.names b{display:block}
-details{margin-top:22px}summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
-input[type=text]{font:inherit;font-size:16px;min-height:44px;padding:8px 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);flex:1 1 180px}
-input[type=text]:focus-visible{outline:3px solid var(--gold);border-color:var(--em)}
-.add{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
-.chip{background:var(--em2);color:var(--ink);border-radius:999px;min-height:40px;padding:6px 14px}
-.chip.on{background:var(--em);color:#fff}
-h2{font-size:20px;margin:22px 0 6px}
-.who{font-size:clamp(34px,7vw,52px);font-weight:700;line-height:1.05;color:var(--em);margin:6px 0 10px}
-:root[data-theme=dark] .who{color:var(--gold)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .who{color:var(--gold)}}
-.rank{display:grid;gap:8px;margin:16px 0}
-.rk{display:grid;grid-template-columns:2.2em minmax(0,1fr) auto;gap:10px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:10px 14px}
-.rk .n{font-weight:700;font-size:20px;color:var(--mut)}.rk.w{border:2px solid var(--gold);background:var(--em2)}.rk.w .n{color:var(--gold)}
-.rk .bar{height:6px;background:var(--em2);border-radius:6px;margin-top:4px;overflow:hidden}.rk .bar i{display:block;height:100%;background:var(--em)}
-.rk .p{font-size:22px;font-weight:700}
-table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:start;padding:8px 6px;border-bottom:1px solid var(--line)}th{color:var(--mut);font-weight:500}
-.lnk{background:none;color:var(--bad);min-height:36px;padding:4px 8px}
-.fc{border-radius:20px;overflow:hidden;border:2px solid var(--em);margin-top:14px;min-height:260px;display:flex;flex-direction:column}
-.fc .ft{background:var(--em);color:#fff;padding:20px 22px}.fc .ft span{color:#cfe5dc;font-size:14px}.fc .ft .q{color:#fff;margin:6px 0 0}
-.fc .fbk{background:var(--card);padding:20px 22px;flex:1}.fc .fbk p{margin:8px 0 0}
-.fc .ft .sub{margin:6px 0 0;color:#f3c97a;font-size:18px;font-weight:500}
-.hx{font-size:19px;line-height:1.5;margin:0 0 10px!important}
-.llist .la{font-size:17px!important}
-.fc .ans{font-size:24px;font-weight:700;color:var(--em);line-height:1.25}
-:root[data-theme=dark] .fc .ans{color:var(--gold)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .fc .ans{color:var(--gold)}}
-.llist{display:grid;gap:10px;margin-top:14px}
-.llist article{border:1px solid var(--line);border-radius:14px;padding:14px 16px;position:relative}
-.llist .lq{font-weight:700;margin:0;font-size:17px}.llist .lq span{color:var(--mut);font-weight:500}
-.llist .la{margin:6px 0 0;font-size:19px;font-weight:700;color:var(--em)}
-:root[data-theme=dark] .llist .la{color:var(--gold)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .llist .la{color:var(--gold)}}
-.llist .le{margin:4px 0 0}
-.mi{border-inline-start:5px solid var(--bad)!important}
-.tag{display:inline-block;margin-top:6px;font-size:13px;background:var(--bad);color:#fff;border-radius:999px;padding:2px 10px}
-.lc{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
-.big{font-size:56px;font-weight:700;color:var(--em);line-height:1}
-:root[data-theme=dark] .big{color:var(--gold)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .big{color:var(--gold)}}
-.card{perspective:1000px;min-height:240px;cursor:pointer}
-.ci{position:relative;min-height:240px;transition:transform .45s;transform-style:preserve-3d}
-.card.f .ci{transform:rotateY(180deg)}
-.side{position:absolute;inset:0;backface-visibility:hidden;border-radius:18px;padding:24px;display:flex;flex-direction:column;justify-content:center}
-.front{background:var(--em);color:#fff}.front .q{color:#fff;margin:0}
-.back{background:var(--card);border:2px solid var(--em);transform:rotateY(180deg)}
-.back .ans{font-size:24px;font-weight:700;color:var(--em)}
-.hint{color:#cfe5dc;font-size:14px;margin-top:12px}
-.lnav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px}
-.note{color:var(--mut);font-size:14px;margin-top:22px}
-ul.rev{padding:0;list-style:none;margin:18px 0 0;display:grid;gap:8px}
-ul.rev li{border:1px solid var(--line);border-radius:12px;padding:10px 14px}
-ul.rev li.x{border-inline-start:5px solid var(--bad)}ul.rev li.v{border-inline-start:5px solid var(--ok)}
-@media(prefers-reduced-motion:reduce){.ci,.timer i{transition:none}}
+body{margin:0;min-height:100dvh;background:var(--bg);background-image:linear-gradient(90deg,rgba(255,255,255,.025) 50%,transparent 50%),linear-gradient(rgba(255,255,255,.025) 50%,transparent 50%);background-size:72px 72px;color:var(--ink);font:600 16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;width:calc(var(--bw) + 32px);max-width:100%;margin:0 auto;padding:14px 16px 8px}
+h1{white-space:nowrap;font:400 clamp(24px,7vw,42px)/1.05 'Lilita One',system-ui,sans-serif;margin:0;color:var(--y)}
+.acts{display:flex;gap:8px}
+button{font:400 17px 'Lilita One',system-ui,sans-serif;border:0;border-radius:14px;padding:8px 14px;min-height:44px;min-width:44px;cursor:pointer;background:#343b54;color:var(--ink);box-shadow:0 4px 0 #161a27;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
+.acts button{padding:8px 11px}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 #161a27}
+button:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+button:disabled{opacity:.35;cursor:default;transform:none}
+button.y{background:var(--y);color:#1b1500;box-shadow:0 4px 0 #a88a00}
+button svg{width:22px;height:22px;fill:currentColor}
+main{display:grid;gap:14px;justify-items:center;padding:0 16px 24px}
+.hud{width:var(--bw);background:var(--hud);border-radius:18px;padding:10px 14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;box-shadow:0 6px 0 #080a10}
+.big{font:400 30px/1 'Lilita One',system-ui,sans-serif;text-align:center}
+.big small,.sc small{display:block;font:800 13px/1.3 Nunito,sans-serif;color:var(--mut)}
+.sc{display:grid;gap:5px}
+.sc b{font:400 34px/1 'Lilita One',system-ui,sans-serif}
+.bar{height:10px;background:var(--cell);border-radius:8px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--y);border-radius:8px;transition:width .35s}
+.wrap{position:relative;width:var(--bw)}
+#board{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;padding:8px;background:var(--brd);border-radius:18px;aspect-ratio:1;box-shadow:0 6px 0 #05060a,inset 0 0 0 2px #2a3044}
+.cell{position:relative;border-radius:6px;background:var(--cell);box-shadow:inset 0 2px 0 rgba(0,0,0,.35)}
+.cell.f{background:var(--k);box-shadow:inset 0 -4px 0 rgba(0,0,0,.28),inset 0 3px 0 rgba(255,255,255,.45),0 0 0 1px rgba(0,0,0,.4)}
+.cell.g{background:color-mix(in srgb,var(--k) 45%,var(--cell));box-shadow:inset 0 0 0 2px var(--k)}
+.cell.hot::after{content:'';position:absolute;inset:0;border-radius:6px;background:rgba(255,255,255,.4)}
+.cell.boom{animation:boom .26s ease-out forwards;z-index:2}
+@keyframes boom{40%{transform:scale(1.18);filter:brightness(1.9)}100%{transform:scale(.15);opacity:0}}
+.wrap.shake{animation:shake .3s}
+@keyframes shake{25%{transform:translate(-4px,2px)}50%{transform:translate(4px,-2px)}75%{transform:translate(-2px,1px)}}
+.fx{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);font:400 clamp(24px,6vw,34px)/1.1 'Lilita One',system-ui,sans-serif;color:var(--y);text-shadow:0 3px 0 #000,0 0 14px rgba(0,0,0,.6);white-space:nowrap;pointer-events:none;animation:up 1s ease-out forwards;z-index:5}
+@keyframes up{0%{opacity:0;transform:translate(-50%,-30%) scale(.7)}20%{opacity:1;transform:translate(-50%,-50%) scale(1.08)}100%{opacity:0;transform:translate(-50%,-140%)}}
+.tray{width:var(--bw);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;height:clamp(96px,calc(var(--bw)*.32),136px)}
+.slot{display:grid;place-items:center;background:#151927;border-radius:16px;touch-action:none;cursor:grab;overflow:hidden;box-shadow:inset 0 0 0 2px #262c40}
+.slot.no .pc{opacity:.28;filter:grayscale(.7)}
+.slot.up .pc{visibility:hidden}
+.pc{display:grid}
+.pc b,.pcf b{border-radius:4px}
+.pcf b{border-radius:6px}
+b.e{visibility:hidden!important}
+.float{position:fixed;left:0;top:0;z-index:20;pointer-events:none;filter:drop-shadow(0 10px 12px rgba(0,0,0,.6))}
+.tip{width:var(--bw);margin:0;font-size:14px;text-align:center;color:var(--mut)}
+.ov{position:fixed;inset:0;z-index:30;display:none;place-items:center;padding:16px;background:rgba(5,6,12,.7)}
+.ov.on{display:grid}
+.card{width:min(440px,100%);max-height:92dvh;overflow:auto;background:#262c40;color:var(--ink);border-radius:22px;padding:22px 18px;text-align:center;box-shadow:0 8px 0 #0b0d15}
+.card h2{font:400 clamp(30px,7vw,38px)/1.05 'Lilita One',system-ui,sans-serif;margin:0 0 6px;color:var(--y)}
+.card p{margin:4px 0 14px}
+.card .num{font:400 56px/1 'Lilita One',system-ui,sans-serif;margin:10px 0 4px;color:var(--ink)}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.toast{position:fixed;left:50%;top:16px;transform:translateX(-50%);z-index:40;background:var(--y);color:#141000;font:400 18px 'Lilita One',system-ui,sans-serif;padding:10px 18px;border-radius:14px;box-shadow:0 4px 0 rgba(0,0,0,.4);animation:tin 2.6s forwards;white-space:nowrap}
+@keyframes tin{0%{opacity:0;transform:translate(-50%,-20px)}10%,85%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,-10px)}}
+.tools{width:var(--bw);display:flex;gap:10px;justify-content:center}
+.tools button{flex:1;font-size:16px}
+.tools button b{font:800 12px Nunito,sans-serif;background:rgba(0,0,0,.3);border-radius:8px;padding:1px 7px}
+.goal{width:var(--bw);margin:0;text-align:center;font-size:14px;color:var(--mut);background:rgba(0,0,0,.2);border-radius:12px;padding:6px 10px}
+.goal.ok{color:var(--y)}
+.mut{color:var(--mut);font-size:14px}
+button.link{background:none;box-shadow:none;color:var(--mut);text-decoration:underline;font:700 15px Nunito,sans-serif;min-height:32px;padding:4px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:10px 0 14px}
+.tabs button{font-size:14px;padding:6px 10px;min-height:40px;background:#1b2030}
+.tabs button.cur{background:var(--y);color:#141000}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.stats div{background:#1b2030;border-radius:12px;padding:10px}
+.stats small{display:block;color:var(--mut);font:800 13px Nunito,sans-serif}
+.stats b{font:400 26px/1.1 'Lilita One',system-ui,sans-serif}
+.ach{display:grid;gap:6px;text-align:left}
+.ach div{background:#1b2030;border-radius:12px;padding:8px 12px;opacity:.45}
+.ach div.got{opacity:1;box-shadow:inset 4px 0 0 var(--y)}
+.ach b{display:block;font:400 17px 'Lilita One',system-ui,sans-serif}
+.ach small{color:var(--mut)}
+.themes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.themes button{display:grid;min-height:76px;gap:2px}
+.themes small{font:800 12px Nunito,sans-serif;opacity:.85}
+.lb{list-style:none;margin:0;padding:0;text-align:left;display:grid;gap:4px}
+.lb li{display:grid;grid-template-columns:2.2em minmax(0,1fr) auto;gap:8px;background:#1b2030;border-radius:10px;padding:7px 12px}
+.lb li.me{box-shadow:inset 0 0 0 2px var(--y)}
+.lb b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lb em{font-style:normal;font-weight:800;color:var(--y)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <header>
-<svg class="pat" aria-hidden="true"><defs><pattern id="p" width="60" height="60" patternUnits="userSpaceOnUse"><g fill="none" stroke="#fff" stroke-width="1.5"><rect x="15" y="15" width="30" height="30"/><rect x="15" y="15" width="30" height="30" transform="rotate(45 30 30)"/><circle cx="30" cy="30" r="6"/></g></pattern></defs><rect width="100%" height="100%" fill="url(#p)"/></svg>
-<div class="wrap">
-<div><h1>Znanje kviz</h1><p>Uči, igraj i provjeri znanje. Osnove islama, 99 Allahovih lijepih imena i hadisi iz Buharije i Muslima. Uz svaki odgovor stoji izvor.</p></div>
-<div class="best">Najbolji rezultat<b id="best">0</b></div>
-</div>
+  <h1>Blok udar</h1>
+  <div class="acts">
+    <button id="bSnd" aria-label="Zvuk"></button>
+    <button id="bMenu">Meni</button>
+  </div>
 </header>
-<main class="wrap">
-<nav>
-<button class="tab" data-m="kviz">Kviz</button>
-<button class="tab" data-m="tak">Takmičenje</button>
-<button class="tab" data-m="uci">Učenje</button>
-<button class="tab" data-m="igr">Igrači</button>
-</nav>
-<section id="view" class="panel" aria-live="polite"></section>
-<p class="note">Napredak igrača čuva se u ovom pregledniku na ovom uređaju. Pitanja su probni uzorak. Prije javnog korištenja neka ih pregleda stručna osoba (imam ili profesor iz medrese). Brojevi hadisa navedeni su po uobičajenoj numeraciji (Buhari: Fath al-Bari, Muslim: Abdulbaki). Broj od 99 imena potvrđen je kod Buharije (2736) i Muslima (2677), a sam popis imena prenosi Tirmizi (3507); učenjaci se razilaze je li popis dio hadisa, pa se u nekim zbirkama poneko ime razlikuje.</p>
+<main>
+  <div class="hud">
+    <div class="sc"><small>Bodovi · <span id="hTier">težina 1</span></small><b id="hSc">0</b><div class="bar" title="Do sljedeće težine"><i id="hBar"></i></div></div>
+    <div class="big"><small>Rekord</small><span id="hBest">0</span></div>
+  </div>
+  <p class="goal" id="goal"></p>
+  <div class="wrap" id="wrap"><div id="board"></div></div>
+  <div class="tray" id="tray"></div>
+  <div class="tools">
+    <button id="bUndo" title="Vrati zadnji potez, jednom po igri"><svg viewBox="0 0 24 24"><path d="M12.5 8c-2.65 0-5.05 1-6.9 2.6L2 7v9h9l-3.62-3.62A7.9 7.9 0 0 1 12.5 10.5c3.54 0 6.55 2.31 7.6 5.5l2.37-.78A10.5 10.5 0 0 0 12.5 8z"/></svg>Vrati <b>1×</b></button>
+    <button id="bSwap" title="Zamijeni ponuđene blokove, jednom po igri"><svg viewBox="0 0 24 24"><path d="M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4z"/></svg>Zamijeni <b>1×</b></button>
+  </div>
+  <p class="tip">Prevuci blok na ploču. Popuni red ili kolonu da ga očistiš, a čišćenja zaredom daju combo. Svakih 150 bodova blokovi postaju veći i nezgodniji. Igra se sama pamti, pa možeš nastaviti kasnije.</p>
 </main>
+<div class="ov" id="ov"><div class="card" id="card"></div></div>
+
 <script>
 {
-const Q=[
-["Koliko sura ima Kur'an?","114",["99","114","120","110"],"Kur'an ima 114 sura, od El-Fatihe do En-Nasa.","Mushaf, standardni redoslijed sura"],
-["Koja je prva sura u Mushafu?","El-Fatiha",["El-Bekare","El-Fatiha","El-Alek","El-Ihlas"],"El-Fatiha (Pristup) je prva sura po redoslijedu u Mushafu.","Kur'an, sura 1"],
-["Koja je najduža sura u Kur'anu?","El-Bekare",["Ali Imran","En-Nisa","El-Bekare","Jasin"],"El-Bekare (Krava) ima 286 ajeta i najduža je sura.","Kur'an, sura 2"],
-["Koliko ajeta ima sura El-Fatiha?","7",["5","7","6","10"],"El-Fatiha ima sedam ajeta.","Kur'an, sura 1"],
-["Koja je posljednja sura u Mushafu?","En-Nas",["El-Felek","En-Nas","El-Ihlas","El-Kevser"],"En-Nas (Ljudi) je 114. i posljednja sura.","Kur'an, sura 114"],
-["Koliko ajeta ima sura El-Ihlas?","4",["3","4","5","7"],"El-Ihlas ima četiri ajeta.","Kur'an, sura 112"],
-["Koja sura ne počinje s Bismillom?","Et-Tevba",["Et-Tevba","El-Enfal","Junus","Hud"],"Et-Tevba je jedina sura koja ne počinje s Bismillom.","Kur'an, sura 9"],
-["Koja sura nosi ime po ženi?","Merjem",["Merjem","Hadždž","En-Nisa","Taha"],"Sura Merjem nazvana je po Merjemi, majci Isaa a.s.","Kur'an, sura 19"],
-["U kojoj se suri nalazi Ajetul-kursija?","El-Bekare",["Ali Imran","El-Bekare","El-Kehf","Jasin"],"Ajetul-kursija je 255. ajet sure El-Bekare.","Kur'an 2:255"],
-["Na koliko dijelova (džuzova) je podijeljen Kur'an?","30",["20","30","40","60"],"Kur'an je radi učenja podijeljen na 30 džuzova.","Mushaf, podjela na džuzove"],
-["Na koliko je temelja izgrađen islam?","5",["4","5","6","7"],"Šehadet, namaz, zekat, post ramazana i hadž.","Buhari br. 8; Muslim br. 16"],
-["Koliko je imanskih šarta?","6",["5","6","7","4"],"Vjerovanje u Allaha, meleke, knjige, poslanike, Sudnji dan i kader.","Muslim br. 8 (hadis o Džibrilu)"],
-["U kojem mjesecu se posti obavezni post?","Ramazan",["Redžep","Šaban","Ramazan","Muharrem"],"Ramazan je mjesec u kojem je počelo objavljivanje Kur'ana i u kojem se posti.","Kur'an 2:185"],
-["Od koliko je mjeseci bolja noć Kadr?","1000",["100","1000","70","10"],"Lejletul-kadr je bolja od hiljadu mjeseci.","Kur'an 97:3"],
-["Koliko je dnevnih obaveznih (farz) namaza?","5",["3","5","7","2"],"Pet dnevnih namaza propisano je u noći Miradža.","Buhari br. 349; Muslim br. 162"],
-["Koji su prvi objavljeni ajeti Kur'ana?","Početak sure El-Alek",["Početak sure El-Alek","Sura El-Fatiha","Ajetul-kursija","Sura El-Muddessir"],"Prvo je objavljeno „Čitaj, u ime Gospodara tvoga…“","Kur'an 96:1-5; Buhari br. 3; Muslim br. 160"],
-["Prema kojem mjestu se muslimani okreću u namazu?","Kaba u Mekki",["Mesdžidul-Aksa","Kaba u Mekki","Poslanikova džamija u Medini","Brdo Arefat"],"Kibla je Mesdžidul-haram, odnosno Kaba.","Kur'an 2:144"],
-["Šta se uzima prije namaza da bi se postigla čistoća?","Abdest",["Abdest","Zekat","Itikaf","Sadaka"],"Ajet opisuje pranje lica, ruku do laktova, potiranje glave i pranje nogu.","Kur'an 5:6"],
-["Koji je poslanik bio u utrobi velike ribe?","Junus a.s.",["Musa a.s.","Junus a.s.","Nuh a.s.","Jusuf a.s."],"Junusa a.s. progutala je velika riba, pa se pokajao Allahu.","Kur'an 37:139-144"],
-["Koji su poslanici podigli temelje Kabe?","Ibrahim i Ismail a.s.",["Adem i Šit a.s.","Ibrahim i Ismail a.s.","Musa i Harun a.s.","Davud i Sulejman a.s."],"Ibrahim i Ismail a.s. podizali su temelje Kabe uz dovu.","Kur'an 2:127"],
-["Koja je knjiga data Davudu a.s.?","Zebur",["Tevrat","Indžil","Zebur","Suhufi"],"„…a Davudu smo dali Zebur.“","Kur'an 4:163"],
-["Koja je knjiga data Isau a.s.?","Indžil",["Indžil","Zebur","Tevrat","Kur'an"],"Isau, sinu Merjeminom, dat je Indžil.","Kur'an 57:27"],
-["Ko je pečat (posljednji) poslanika?","Muhammed a.s.",["Isa a.s.","Muhammed a.s.","Ibrahim a.s.","Musa a.s."],"Muhammed a.s. je Allahov Poslanik i pečat vjerovjesnika.","Kur'an 33:40"],
-["Iz kojeg grada u koji je Poslanik a.s. učinio hidžru?","Iz Mekke u Medinu",["Iz Medine u Mekku","Iz Mekke u Medinu","Iz Mekke u Taif","Iz Mekke u Abesiniju"],"Hidžra iz Mekke u Medinu početak je hidžretskog kalendara.","Buhari br. 3905"]
-];
-const H=[
-["Kojim hadisom počinje Buharijev Sahih?","„Djela se vrednuju prema namjerama”",["„Djela se vrednuju prema namjerama”","„Čistoća je pola imana”","„Ne ljuti se”","„Vjera je savjet”"],"„Djela se vrednuju samo prema namjerama i svakome pripada ono što je naumio.”","Buhari br. 1; Muslim br. 1907"],
-["Dopuni hadis: „Niko od vas neće istinski vjerovati dok ne bude želio svom bratu…”","…ono što želi sebi",["…ono što želi sebi","…dug život","…veliko bogatstvo","…dobro zdravlje"],"Potpun iman znači željeti bratu dobro kao i sebi.","Buhari br. 13; Muslim br. 45"],
-["Musliman je onaj od čijeg su … sigurni drugi muslimani.","jezika i ruke",["jezika i ruke","imetka","pogleda","komšiluka"],"„Musliman je onaj od čijeg su jezika i ruke sigurni muslimani.”","Buhari br. 10; Muslim br. 41"],
-["Ko vjeruje u Allaha i Sudnji dan, neka…","govori dobro ili šuti",["govori dobro ili šuti","posti ponedjeljkom","uči Kur'an svaki dan","obavi hadž"],"Hadis podučava čuvanju jezika.","Buhari br. 6018; Muslim br. 47"],
-["Šta je Poslanik a.s. više puta ponovio čovjeku koji je tražio savjet?","„Ne ljuti se”",["„Ne ljuti se”","„Posti”","„Daj sadaku”","„Uči Kur'an”"],"Čovjek je više puta tražio savjet, a Poslanik a.s. je svaki put odgovorio: „Ne ljuti se.”","Buhari br. 6116"],
-["Ko je najbolji među vama prema hadisu?","Ko nauči Kur'an i druge podučava",["Ko nauči Kur'an i druge podučava","Ko najviše posti","Ko ima najviše imetka","Ko je najstariji"],"„Najbolji od vas je onaj ko nauči Kur'an i druge ga podučava.”","Buhari br. 5027"],
-["Dopuni: „Čistoća je … imana.”","pola",["pola","trećina","četvrtina","temelj"],"„Čistoća je pola imana.”","Muslim br. 223"],
-["Šta je, prema hadisu, lijepa riječ?","Sadaka",["Sadaka","Dova","Šehadet","Zikr"],"„Lijepa riječ je sadaka.”","Buhari br. 2989; Muslim br. 1009"],
-["Ko posti ramazan iz vjerovanja i nadajući se nagradi, njemu će…","biti oprošteni prethodni grijesi",["biti oprošteni prethodni grijesi","biti udvostručena opskrba","biti ispunjene sve dove","biti olakšan hadž"],"Nagrada je oprost prethodnih grijeha.","Buhari br. 38; Muslim br. 760"],
-["Namaz u džematu vrjedniji je od pojedinačnog za koliko stepeni?","27",["10","27","70","100"],"Zajednički namaz vrjedniji je za dvadeset sedam stepeni.","Buhari br. 645; Muslim br. 650"],
-["Allah ne gleda u vaša tijela ni likove, nego gleda u vaša…","srca i djela",["srca i djela","imetke","porijekla","godine"],"„…nego gleda u vaša srca i vaša djela.”","Muslim br. 2564"],
-["Ko ukaže na dobro, ima nagradu…","kao onaj ko ga učini",["kao onaj ko ga učini","upola manju","samo na dunjaluku","nikakvu"],"„Ko ukaže na dobro, ima nagradu kao onaj ko ga učini.”","Muslim br. 1893"],
-["Kad čovjek umre, prestaju mu djela osim koliko stvari?","3",["2","3","5","7"],"Trajna sadaka, korisno znanje i dobro dijete koje dovi za njega.","Muslim br. 1631"],
-["Ko je jak prema hadisu?","Onaj ko se savlada u srdžbi",["Onaj ko se savlada u srdžbi","Onaj ko obara ljude u hrvanju","Onaj ko ima najviše vojske","Onaj ko najviše posti"],"„Nije jak onaj ko obara, nego onaj ko se savlada kad se rasrdi.”","Buhari br. 6114; Muslim br. 2609"],
-["Dopuni: „Ko ne bude milostiv…”","prema njemu neće biti milosti",["prema njemu neće biti milosti","neće imati prijatelja","izgubit će imetak","neće biti sretan"],"Milost prema drugima uzrok je Allahove milosti.","Buhari br. 6013; Muslim br. 2319"],
-["Koliko imena Allah ima prema hadisu?","99",["99","100","70","1000"],"„Allah ima devedeset devet imena, stotinu manje jedno; ko ih pobroji, ući će u Džennet.”","Buhari br. 2736; Muslim br. 2677"],
-["Dopuni: „Halal je jasan i … je jasan.”","haram",["haram","sunnet","mekruh","farz"],"Između njih su sumnjive stvari koje mnogi ljudi ne znaju.","Buhari br. 52; Muslim br. 1599"],
-["Poslanik a.s. je rekao: „Vjera je …”","savjet (nasiha)",["savjet (nasiha)","namaz","znanje","strpljenje"],"„Vjera je savjet”, za Allaha, Njegovu Knjigu, Poslanika, vođe muslimana i sve muslimane.","Muslim br. 55"],
-["Kojim hadisom završava Buharijev Sahih?","„Dvije riječi lahke na jeziku, teške na vagi”",["„Dvije riječi lahke na jeziku, teške na vagi”","„Djela se vrednuju prema namjerama”","„Ne ljuti se”","„Čistoća je pola imana”"],"Te dvije riječi su: Subhanallahi ve bihamdihi, subhanallahil-azim.","Buhari br. 7563; Muslim br. 2694"],
-["Prema hadisu, stid je ogranak…","imana",["imana","namaza","zekata","posta"],"„…a stid je ogranak imana.”","Buhari br. 9; Muslim br. 35"],
-["Koja su djela Allahu najdraža?","Stalna, makar bila mala",["Stalna, makar bila mala","Najveća, makar rijetka","Ona koja ljudi vide","Samo ona u ramazanu"],"„Allahu su najdraža djela ona koja su stalna, makar bila mala.”","Buhari br. 6464; Muslim br. 783"],
-["Dopuni: „Olakšavajte, a ne…”","otežavajte",["otežavajte","odgađajte","zaboravljajte","šutite"],"„…radujte, a ne odbijajte.”","Buhari br. 69; Muslim br. 1734"],
-["Ko je sakupio zbirku Sahih el-Buhari?","Muhammed ibn Ismail el-Buhari",["Muhammed ibn Ismail el-Buhari","Muslim ibn el-Hadždžadž","Ebu Davud","Imam Malik"],"Imam Buhari (umro 256. h.g.) sakupio je najpoznatiju zbirku vjerodostojnih hadisa.","Nauka o hadisu"],
-["Ko je sakupio zbirku Sahih Muslim?","Muslim ibn el-Hadždžadž",["Muslim ibn el-Hadždžadž","Muhammed ibn Ismail el-Buhari","Et-Tirmizi","En-Nesai"],"Imam Muslim (umro 261. h.g.) bio je učenik imama Buharije.","Nauka o hadisu"],
-["Šta je Poslanik a.s. rekao o onome ko vara druge?","„Ko nas vara, nije od nas”",["„Ko nas vara, nije od nas”","„Njemu će se oprostiti”","„Neka dadne sadaku”","„Neka posti tri dana”"],"Varanje u trgovini i odnosima nije dio ponašanja muslimana.","Muslim br. 101"],
-["Čuvajte se sumnjičenja (zanna), jer je ono…","najlažniji govor",["najlažniji govor","pola grijeha","put do bogatstva","znak mudrosti"],"„Čuvajte se sumnjičenja, jer je sumnjičenje najlažniji govor.”","Buhari br. 6064; Muslim br. 2563"],
-["Šta je Poslanik a.s. preporučio da bismo se međusobno voljeli?","Širenje selama",["Širenje selama","Davanje poklona","Zajednički post","Putovanje"],"„Hoćete li da vas uputim na nešto što, kad uradite, zavoljet ćete se? Širite selam među sobom.”","Muslim br. 54"],
-["Koliko je prava musliman dužan prema muslimanu prema hadisu?","5",["3","5","7","10"],"Odgovoriti na selam, obići bolesnog, ispratiti dženazu, odazvati se pozivu i nazdraviti onome ko kihne.","Buhari br. 1240; Muslim br. 2162"],
-["Džennet je okružen neugodnostima, a Vatra je okružena…","strastima",["strastima","tamom","vodom","melekima"],"Put do Dženneta traži trud, a strasti vode prema Vatri.","Buhari br. 6487; Muslim br. 2822"],
-["Ko krene putem tražeći znanje, Allah će mu olakšati put…","do Dženneta",["do Dženneta","do bogatstva","do vlasti","do Mekke"],"Traženje znanja je put koji vodi u Džennet.","Muslim br. 2699"],
-["Prema hadisu, svaki dobar postupak je…","sadaka",["sadaka","farz","sunnet","zekat"],"„Svako dobro djelo je sadaka.”","Buhari br. 6021; Muslim br. 1005"],
-["Koja je ruka bolja prema hadisu?","Gornja, ona koja daje",["Gornja, ona koja daje","Donja, ona koja uzima","Desna ruka","Obje su iste"],"„Gornja ruka je bolja od donje”: ruka koja daje bolja je od ruke koja traži.","Buhari br. 1429; Muslim br. 1033"],
-["Koliko će vrsta ljudi Allah zakloniti Svojom hladovinom na Sudnjem danu?","7",["3","5","7","10"],"Među njima su pravedni vladar, mladić odgojen u ibadetu i čovjek čije je srce vezano za džamiju.","Buhari br. 660; Muslim br. 1031"],
-["Šta je, prema hadisu, granica između čovjeka i širka i kufra?","Ostavljanje namaza",["Ostavljanje namaza","Ostavljanje posta","Neplaćanje zekata","Neobavljanje hadža"],"„Između čovjeka i širka i kufra je ostavljanje namaza.”","Muslim br. 82"],
-["Ko su najbolji među vama prema hadisu?","Oni najljepšeg ahlaka",["Oni najljepšeg ahlaka","Najbogatiji","Najstariji","Oni iz najpoznatijih porodica"],"„Najbolji od vas su oni koji imaju najljepši ahlak.”","Buhari br. 3559; Muslim br. 2321"],
-["Vjernik je prema vjerniku kao…","građevina čiji dijelovi jedni druge podupiru",["građevina čiji dijelovi jedni druge podupiru","dva brda","more i rijeka","sunce i mjesec"],"Poslanik a.s. je pritom isprepleo prste.","Buhari br. 481; Muslim br. 2585"],
-["Vjernici su u međusobnoj ljubavi i samilosti kao…","jedno tijelo",["jedno tijelo","jedna porodica bez starješine","dvije ruke","jedna vojska"],"Kad jedan dio tijela oboli, cijelo tijelo bdije i grozniči.","Buhari br. 6011; Muslim br. 2586"],
-["Koja su mjesta Allahu najdraža?","Džamije",["Džamije","Pijace","Planine","Kuće"],"„Allahu su najdraža mjesta džamije, a najmrža pijace.”","Muslim br. 671"],
-["Šta bi Poslanik a.s. naredio pri svakom namazu da nije bilo teško njegovom ummetu?","Misvak",["Misvak","Gusul","Dodatni post","Sadaku"],"„Da ne otežam svom ummetu, naredio bih im misvak pri svakom namazu.”","Buhari br. 887; Muslim br. 252"],
-["Šta Allah sagradi onome ko sagradi džamiju radi Allaha?","Kuću u Džennetu",["Kuću u Džennetu","Veliki imetak","Dug život","Lijepo ime"],"„Ko sagradi džamiju radi Allaha, Allah će mu sagraditi sličnu u Džennetu.”","Buhari br. 450; Muslim br. 533"],
-["Koja su dva ajeta dovoljna onome ko ih prouči noću?","Posljednja dva ajeta sure El-Bekare",["Posljednja dva ajeta sure El-Bekare","Prva dva ajeta sure El-Bekare","Ajetul-kursija i El-Fatiha","Posljednja dva ajeta sure Jasin"],"„Ko noću prouči posljednja dva ajeta sure El-Bekare, bit će mu dovoljna.”","Buhari br. 5009; Muslim br. 807"],
-["Sura El-Ihlas po vrijednosti je jednaka…","trećini Kur'ana",["trećini Kur'ana","polovini Kur'ana","cijelom Kur'anu","jednom džuzu"],"Poslanik a.s. je rekao da „Kul huvallahu ehad” vrijedi koliko trećina Kur'ana.","Buhari br. 5013; Muslim br. 811"],
-["Šta sadaka čini s imetkom prema hadisu?","Ne umanjuje ga",["Ne umanjuje ga","Prepolovi ga","Umanji ga za desetinu","Ništa se ne zna"],"„Sadaka ne umanjuje imetak.”","Muslim br. 2588"],
-["Ko neće ući u Džennet prema hadisu?","Onaj ko prekida rodbinske veze",["Onaj ko prekida rodbinske veze","Onaj ko mnogo putuje","Onaj ko je siromašan","Onaj ko malo govori"],"Prekidanje rodbinskih veza je veliki grijeh.","Buhari br. 5984; Muslim br. 2556"],
-["Šta treba činiti onaj ko želi da mu se proširi opskrba i produži život?","Održavati rodbinske veze",["Održavati rodbinske veze","Mnogo putovati","Raditi noću","Šutjeti"],"„Ko želi da mu se proširi opskrba i produži život, neka održava rodbinske veze.”","Buhari br. 5986; Muslim br. 2557"],
-["Koja su „dva hladna namaza” za koja je obećan Džennet?","Sabah i ikindija",["Sabah i ikindija","Podne i akšam","Jacija i vitr","Bajram-namazi"],"„Ko klanja dva hladna namaza, ući će u Džennet.”","Buhari br. 574; Muslim br. 635"],
-["Ko vidi nešto loše, neka ga promijeni rukom, ako ne može jezikom, a ako ne može…","srcem",["srcem","šutnjom","bijegom","postom"],"Promjena srcem je najslabiji stepen imana.","Muslim br. 49"],
-["Dopuni: „Allah je lijep i voli…”","ljepotu",["ljepotu","bogatstvo","snagu","tišinu"],"„Allah je lijep i voli ljepotu.”","Muslim br. 91"],
-["Koji je najbolji dan u kojem izlazi sunce?","Petak (džuma)",["Petak (džuma)","Ponedjeljak","Dan Arefata","Subota"],"„Najbolji dan u kojem izlazi sunce je petak.”","Muslim br. 854"],
-["Ko kaže „Subhanallahi ve bihamdihi” sto puta u danu, šta mu se oprašta?","Grijesi, makar bili kao morska pjena",["Grijesi, makar bili kao morska pjena","Samo grijesi tog dana","Samo mali grijesi","Ništa, to je samo zikr"],"„…bit će mu oprošteni grijesi, makar ih bilo kao morske pjene.”","Buhari br. 6405; Muslim br. 2691"]
-];
-const NM=[["Allah","Vlastito ime Uzvišenog Boga"],["Er-Rahman","Milostivi"],["Er-Rahim","Samilosni"],["El-Melik","Vladar"],["El-Kuddus","Sveti, čist od svake mahane"],["Es-Selam","Onaj koji daje mir i spas"],["El-Mu'min","Onaj koji daje sigurnost"],["El-Muhejmin","Onaj koji nad svim bdije"],["El-Aziz","Silni"],["El-Džebbar","Onaj čijoj se volji sve pokorava"],["El-Mutekebbir","Onaj kome pripada veličina"],["El-Halik","Stvoritelj"],["El-Bari","Onaj koji iz ničega stvara"],["El-Musavvir","Onaj koji oblik daje"],["El-Gaffar","Onaj koji mnogo prašta"],["El-Kahhar","Onaj koji sve nadvladava"],["El-Vehhab","Darovatelj"],["Er-Rezzak","Opskrbitelj"],["El-Fettah","Onaj koji otvara i presuđuje"],["El-Alim","Sveznajući"],["El-Kabid","Onaj koji uskraćuje"],["El-Basit","Onaj koji obilno daje"],["El-Hafid","Onaj koji spušta"],["Er-Rafi'","Onaj koji uzdiže"],["El-Muizz","Onaj koji daje čast"],["El-Muzill","Onaj koji ponižava"],["Es-Semi'","Onaj koji sve čuje"],["El-Besir","Onaj koji sve vidi"],["El-Hakem","Sudija"],["El-Adl","Pravedni"],["El-Latif","Dobrostivi, koji zna i najsitnije"],["El-Habir","Onaj koji je o svemu obaviješten"],["El-Halim","Blagi"],["El-Azim","Veličanstveni"],["El-Gafur","Onaj koji prašta"],["Eš-Šekur","Onaj koji nagrađuje i malo djelo"],["El-Alijj","Uzvišeni"],["El-Kebir","Veliki"],["El-Hafiz","Čuvar"],["El-Mukit","Onaj koji sve održava i hrani"],["El-Hasib","Onaj koji je dovoljan i svodi račun"],["El-Dželil","Onaj koji posjeduje uzvišenost"],["El-Kerim","Plemeniti"],["Er-Rekib","Onaj koji nadzire"],["El-Mudžib","Onaj koji se odaziva dovi"],["El-Vasi'","Sveobuhvatni"],["El-Hakim","Mudri"],["El-Vedud","Onaj koji voli svoje robove"],["El-Medžid","Slavni"],["El-Ba'is","Onaj koji proživljava"],["Eš-Šehid","Svjedok"],["El-Hakk","Istina"],["El-Vekil","Onaj kome se sve povjerava"],["El-Kavijj","Jaki"],["El-Metin","Čvrsti"],["El-Velijj","Zaštitnik"],["El-Hamid","Hvaljeni"],["El-Muhsi","Onaj koji sve zna na broj"],["El-Mubdi'","Onaj koji prvi put stvara"],["El-Muid","Onaj koji ponovo vraća"],["El-Muhji","Onaj koji oživljava"],["El-Mumit","Onaj koji usmrćuje"],["El-Hajj","Živi"],["El-Kajjum","Onaj koji sve održava"],["El-Vadžid","Onaj koji ništa ne oskudijeva"],["El-Madžid","Sveslavni"],["El-Vahid","Jedini"],["Es-Samed","Onaj kome se sve obraća"],["El-Kadir","Svemoćni"],["El-Muktedir","Onaj koji ima potpunu moć"],["El-Mukaddim","Onaj koji daje prednost"],["El-Muahhir","Onaj koji odgađa"],["El-Evvel","Prvi"],["El-Ahir","Posljednji"],["Ez-Zahir","Očiti"],["El-Batin","Skriveni"],["El-Vali","Upravitelj"],["El-Muteali","Svevišnji"],["El-Berr","Dobročinitelj"],["Et-Tevvab","Onaj koji prima pokajanje"],["El-Muntekim","Onaj koji kažnjava"],["El-Afuvv","Onaj koji briše grijehe"],["Er-Rauf","Sažaljivi"],["Malikul-mulk","Vlasnik svake vlasti"],["Zul-dželali vel-ikram","Posjednik veličanstva i plemenitosti"],["El-Muksit","Pravični"],["El-Džami'","Onaj koji sakuplja"],["El-Ganijj","Neovisni"],["El-Mugni","Onaj koji obogaćuje"],["El-Mani'","Onaj koji sprečava"],["Ed-Darr","Onaj koji daje štetu po Svojoj mudrosti"],["En-Nafi'","Onaj koji daje korist"],["En-Nur","Svjetlo"],["El-Hadi","Onaj koji upućuje"],["El-Bedi'","Tvorac bez uzora"],["El-Baki","Vječni"],["El-Varis","Onaj koji sve nasljeđuje"],["Er-Rešid","Onaj koji sve pravilno usmjerava"],["Es-Sabur","Strpljivi"]];
-const NSRC="Broj imena: Buhari br. 2736, Muslim br. 2677; popis: Tirmizi br. 3507";
-const NMQ=NM.slice(1).map((x,i)=>i+1);
-const CATS=[["isl","Osnove islama","Kur'an, šarti, poslanici",1],["ime","Allahova lijepa imena","99 imena i njihova značenja",1],["had","Hadisi","Buhari i Muslim",1],["mix","Sve oblasti","Mješovita pitanja",1],["geo","Geografija","Uskoro",0],["mat","Matematika","Uskoro",0]];
-const N=10,T=20;
-const $=i=>document.getElementById(i),v=$('view');
-const store={get(k,d){try{const x=localStorage.getItem(k);return x?JSON.parse(x):d}catch(e){return d}},set(k,x){try{localStorage.setItem(k,JSON.stringify(x))}catch(e){}}};
-let best=store.get('zk-best',0);
-$('best').textContent=best;
-let S={lv:store.get('zk-view','kartice'),n:N,lq:'',lm:false,li:0,mode:'kviz',stage:'start',cat:'isl',name:store.get('zk-name',''),items:[],i:0,score:0,streak:0,right:0,log:[],li:0,lorder:[],lcat:''};
-let C={stage:'setup',players:[],per:5,cat:'isl',items:[],i:0};
-let tick=null,left=T,answered=false,delArm='',arm='';
-const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const fromArr=q=>({k:q[0],q:q[0],a:q[1],o:shuf(q[2]),e:q[3],s:q[4]});
-function nameQ(i){
-const [n,m]=NM[i],others=shuf(NMQ.filter(j=>j!==i)).slice(0,3);
-return Math.random()<.5
-?{k:'ime:'+i,q:`Šta znači ime ${n}?`,a:m,o:shuf([m,...others.map(j=>NM[j][1])]),e:`${n}: ${m}.`,s:NSRC}
-:{k:'ime:'+i,q:`Koje Allahovo ime znači „${m}”?`,a:n,o:shuf([n,...others.map(j=>NM[j][0])]),e:`${n}: ${m}.`,s:NSRC};
-}
-function pool(c){
-if(c=='ime')return NMQ.map(i=>()=>nameQ(i));
-if(c=='isl')return Q.map(q=>()=>fromArr(q));
-if(c=='had')return H.map(q=>()=>fromArr(q));
-return [...pool('isl'),...pool('had'),...shuf(pool('ime')).slice(0,24)];
-}
-function build(c,n){const p=pool(c),out=[];let b=[];while(out.length<n){if(!b.length)b=shuf(p);out.push(b.pop()())}return out}
-const getMiss=()=>store.get('zk-miss',[]);
-function markMiss(k,ok){if(!k)return;const m=new Set(getMiss());ok?m.delete(k):m.add(k);store.set('zk-miss',[...m])}
-function fromKey(k){if(k.startsWith('ime:'))return nameQ(+k.slice(4));const q=Q.find(x=>x[0]==k)||H.find(x=>x[0]==k);return q?fromArr(q):null}
-const catName=c=>CATS.find(x=>x[0]==c)[1];
+const N=8,KEY='blokudar.best',SKEY='blokudar.sound',STEP=150,MAXD=40;
+const $=i=>document.getElementById(i);
+const COL=['#ff4d5e','#ff9f1c','#ffd60a','#4ade80','#22d3ee','#4c8dff','#b06bff','#ff6ec7'];
+const rot=r=>{const h=r.length,w=r[0].length,o=[];for(let x=0;x<w;x++){let s='';for(let y=h-1;y>=0;y--)s+=r[y][x];o.push(s)}return o};
+const flip=r=>r.map(s=>[...s].reverse().join(''));
+const vars=(r,m)=>{const o=[];let c=r;for(let k=0;k<(m?2:1);k++){for(let i=0;i<4;i++){if(!o.some(q=>q.join()===c.join()))o.push(c);c=rot(c)}c=flip(r)}return o};
+/* t: 0 small, 1 medium, 2 big/awkward; n: difficulty it unlocks at */
+const G=[
+ {t:0,r:['#']},{t:0,r:['##']},{t:0,r:['###']},{t:0,r:['##','##']},{t:0,r:['#.','##']},
+ {t:1,r:['####']},{t:1,r:['#..','###'],m:1},{t:1,r:['.#.','###']},{t:1,r:['##.','.##'],m:1},{t:1,r:['###','###']},
+ {t:2,r:['#####']},{t:2,r:['###','###','###']},{t:2,r:['#..','#..','###']},{t:2,r:['#.#','###'],n:6},
+ {t:2,r:['#.','.#'],n:10},{t:2,r:['.#.','###','.#.'],n:16},{t:2,r:['#..','.#.','..#'],n:24}
+].map(g=>({...g,v:vars(g.r,g.m)}));
 
-/* profili igrača */
-const loadP=()=>store.get('zk-players',{});
-function saveResult(name,score,right,total,win){
-name=name.trim();if(!name)return;
-const P=loadP(),p=P[name]||{g:0,pts:0,best:0,r:0,a:0,w:0,last:''};
-p.g++;p.pts+=score;p.best=Math.max(p.best,score);p.r+=right;p.a+=total;if(win)p.w++;
-const d=new Date();p.last=`${d.getDate()}.${d.getMonth()+1}.${d.getFullYear()}.`;
-P[name]=p;store.set('zk-players',P);
+/* difficulty from score */
+const lvl=s=>Math.min(MAXD,1+Math.floor(s/STEP));
+/* share of small / medium / big pieces at difficulty n (sums to 1) */
+function mix(n){
+  const f=(n-1)/(MAXD-1);           // 0 .. 1
+  const big=n<3?0:.08+.30*f;        // 8% -> 38%
+  const med=.30+.15*f;              // 30% -> 45%
+  return[1-big-med,med,big];
+}
+const maxBig=n=>n>=30?2:1;          // big pieces allowed in one set of three
+
+/* "bag": every unlocked shape goes in, in proportion to the mix, then shuffled.
+   A shape can't come back until the bag is used up, so no long repeats. */
+function fillBag(n){
+  const m=mix(n),av=G.map((g,i)=>({g,i})).filter(o=>(o.g.n||0)<=n&&m[o.g.t]>0);
+  const cnt=[0,0,0];av.forEach(o=>cnt[o.g.t]++);
+  const bag=[];
+  av.forEach(o=>{const k=Math.max(1,Math.round(m[o.g.t]/cnt[o.g.t]*40));for(let j=0;j<k;j++)bag.push(o.i)});
+  for(let i=bag.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[bag[i],bag[j]]=[bag[j],bag[i]]}
+  return bag;
 }
 
-function ctrl(){
-const t=S.mode=='tak';
-const b=(id,l)=>`<button class="tab" id="${id}">${arm==id?'Sigurno? Dodirni ponovo':l}</button>`;
-return `<div class="chips" style="margin-top:22px;border-top:1px solid var(--line);padding-top:14px">${t?b('cBack','← Nazad na postavke')+b('cRe','↺ Počni ispočetka'):b('cBack','← Prekini kviz')+b('cRe','↺ Počni ispočetka')}</div>`;
+let best=0,sound=true;
+try{best=+localStorage.getItem(KEY)||0;sound=localStorage.getItem(SKEY)!=='0'}catch(e){}
+const saveBest=()=>{try{localStorage.setItem(KEY,best)}catch(e){}};
+
+let st=null,busy=0,drag=null;
+const board=$('board'),tray=$('tray'),wrap=$('wrap');
+board.innerHTML='<div class="cell"></div>'.repeat(N*N);
+const cellEls=[...board.children];
+tray.innerHTML=[0,1,2].map(i=>`<div class="slot" data-i="${i}"></div>`).join('');
+const slots=[...tray.children];
+
+const cellsOf=r=>{const o=[];r.forEach((s,y)=>[...s].forEach((c,x)=>{if(c==='#')o.push([x,y])}));return o};
+function fits(b,r,x,y){for(const[dx,dy]of cellsOf(r)){const X=x+dx,Y=y+dy;if(X<0||Y<0||X>=N||Y>=N||b[Y*N+X])return false}return true}
+function canFit(r){for(let y=0;y<=N-r.length;y++)for(let x=0;x<=N-r[0].length;x++)if(fits(st.b,r,x,y))return true;return false}
+function full(b){const rs=[],cs=[];for(let i=0;i<N;i++){let R=1,C=1;for(let j=0;j<N;j++){if(!b[i*N+j])R=0;if(!b[j*N+i])C=0}if(R)rs.push(i);if(C)cs.push(i)}return{rs,cs}}
+const lineCells=({rs,cs})=>{const s=new Set();rs.forEach(y=>{for(let x=0;x<N;x++)s.add(y*N+x)});cs.forEach(x=>{for(let y=0;y<N;y++)s.add(y*N+x)});return s};
+
+/* can all pieces be placed, in some order, clearing lines in between? */
+let budget=0;
+function solvable(b,ps,root){
+  if(root!==0)budget=15000;
+  if(!ps.length)return true;
+  for(let i=0;i<ps.length;i++){
+    const r=ps[i].r,rest=ps.filter((_,j)=>j!==i),cs=cellsOf(r);
+    for(let y=0;y<=N-r.length;y++)for(let x=0;x<=N-r[0].length;x++){
+      if(--budget<0)return false;
+      if(!fits(b,r,x,y))continue;
+      const nb=b.slice();cs.forEach(([dx,dy])=>{nb[(y+dy)*N+x+dx]=1});
+      lineCells(full(nb)).forEach(j=>{nb[j]=null});
+      if(solvable(nb,rest,0))return true;
+    }
+  }
+  return false;
 }
-function bindCtrl(){
-const t=S.mode=='tak';
-const act=(id,fn)=>{const e=$(id);if(e)e.onclick=()=>{if(arm!==id){arm=id;render();setTimeout(()=>{if(arm===id){arm='';render()}},4000);return}arm='';clearInterval(tick);left=T;answered=false;fn();render()}};
-act('cBack',()=>{if(t)C.stage='setup';else S.stage='start'});
-act('cRe',()=>{if(t){tStart();return}Object.assign(S,{saved:0,stage:'play',items:build(S.cat,N),n:N,i:0,score:0,streak:0,right:0,log:[]})});
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+function colours(){const c=COL.slice();for(let i=c.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[c[i],c[j]]=[c[j],c[i]]}return c}
+/* take three shapes from the bag (at most maxBig big ones), skipping ones that don't work */
+function draw(n,bag){
+  const lim=maxBig(n),out=[],used=[];let big=0;
+  for(let i=0;i<bag.length&&out.length<3;i++){
+    const g=G[bag[i]];if(g.t===2&&big>=lim)continue;
+    if(g.t===2)big++;out.push(g);used.push(i);
+  }
+  return out.length===3?{gs:out,used}:null;
 }
-function tabs(){document.querySelectorAll('nav .tab').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m==S.mode))}
+function deal(){
+  const top=lvl(st.score),cs=colours();
+  if(!st.bag||st.bag.length<6||Math.abs((st.bagN||0)-top)>=3){st.bag=fillBag(top);st.bagN=top}
+  for(let t=0;t<30;t++){
+    const d=draw(top,st.bag);if(!d)break;
+    const tr=d.gs.map((g,i)=>({r:rnd(g.v),k:cs[i]}));
+    if(solvable(st.b,tr)){st.bag=st.bag.filter((_,i)=>!d.used.includes(i));st.tray=tr;return}
+    /* this set can't all be placed: move its first shape to the back and try again */
+    st.bag.push(st.bag.splice(d.used[t%3],1)[0]);
+  }
+  /* very tight board: fall back to easier sets until one works */
+  for(let n=top-3;n>=1;n-=3){
+    const b2=fillBag(Math.max(1,n));
+    for(let t=0;t<12;t++){const d=draw(n,b2.sort(()=>Math.random()-.5));if(!d)continue;const tr=d.gs.map((g,i)=>({r:rnd(g.v),k:cs[i]}));if(solvable(st.b,tr)){st.tray=tr;return}}
+  }
+  st.tray=[{r:['#'],k:cs[0]},{r:['#'],k:cs[1]},{r:['#'],k:cs[2]}];
+}
+/* ---------- saved data: game in progress, stats, medals, daily goal ---------- */
+const GKEY='blokudar.game',XKEY='blokudar.stats',TKEY='blokudar.theme';
+const ls={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const yesterday=()=>{const d=new Date();d.setDate(d.getDate()-1);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const DAILY=1000;
+let X=Object.assign({games:0,total:0,lines:0,bestCombo:0,bestLines:0,clean:0,streak:0,lastGoal:'',ach:{}},ls.get(XKEY,{}));
+const saveX=()=>ls.set(XKEY,X);
+const fmt=n=>String(Math.floor(n)).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+
+const ACH=[
+ ['prvi','Prvi korak','Završi prvu igru',()=>X.games>=1],
+ ['k1','Hiljadarka','1.000 bodova u jednoj igri',()=>best>=1000],
+ ['k3','Tri hiljade','3.000 bodova u jednoj igri',()=>best>=3000],
+ ['k6','Majstor slaganja','6.000 bodova u jednoj igri',()=>best>=6000],
+ ['k10','Legenda','10.000 bodova u jednoj igri',()=>best>=10000],
+ ['c5','Lančana reakcija','Combo ×5',()=>X.bestCombo>=5],
+ ['c10','Nezaustavljiv','Combo ×10',()=>X.bestCombo>=10],
+ ['l3','Trostruki udar','Očisti 3 linije odjednom',()=>X.bestLines>=3],
+ ['cl','Čista ploča','Isprazni cijelu ploču',()=>X.clean>=1],
+ ['g25','Uporan','Odigraj 25 igara',()=>X.games>=25],
+ ['ln','Rušitelj','Ukupno 500 očišćenih linija',()=>X.lines>=500],
+ ['s3','Tri dana zaredom','Dnevni cilj 3 dana zaredom',()=>X.streak>=3],
+ ['s7','Sedmica','Dnevni cilj 7 dana zaredom',()=>X.streak>=7]
+];
+function checkAch(){
+  ACH.forEach(([id,name,,ok])=>{if(!X.ach[id]&&ok()){X.ach[id]=today();saveX();toast('Medalja: '+name)}});
+}
+const THEMES=[
+ {id:'noc',name:'Noć',need:0,bg:'#1b2030',brd:'#0b0d15',cell:'#232838',acc:'#ffd60a'},
+ {id:'ocean',name:'Ocean',need:1500,bg:'#0d2b3a',brd:'#051720',cell:'#123444',acc:'#5eead4'},
+ {id:'ljub',name:'Ljubičasta',need:3000,bg:'#28193d',brd:'#120a1f',cell:'#2f2246',acc:'#f0abfc'},
+ {id:'zlato',name:'Zlato',need:6000,bg:'#2a2213',brd:'#140f07',cell:'#322a19',acc:'#fbbf24'}
+];
+let theme=ls.get(TKEY,'noc');
+function applyTheme(){
+  const t=THEMES.find(t=>t.id===theme&&best>=t.need)||THEMES[0];theme=t.id;
+  const r=document.documentElement.style;r.setProperty('--bg',t.bg);r.setProperty('--brd',t.brd);r.setProperty('--cell',t.cell);r.setProperty('--y',t.acc);
+  document.querySelector('meta[name=theme-color]').content=t.bg;
+}
+
+function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.append(d);setTimeout(()=>d.remove(),2600)}
+const saveGame=()=>{if(st&&!st.over)ls.set(GKEY,st);else ls.del(GKEY)};
+
+function newGame(){
+  st={b:Array(N*N).fill(null),tray:[],score:0,combo:0,over:0,bag:null,bagN:0,undo:null,undoUsed:0,swapUsed:0,lines:0,daily:0};
+  deal();closeOv();render();saveGame();
+}
+
+/* sound + vibration */
+let ac=null;
+function tone(f,d,when=0,type='triangle',vol=.12){
+  if(!sound)return;
+  try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();
+    const t=ac.currentTime+when,o=ac.createOscillator(),g=ac.createGain();
+    o.type=type;o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+d);
+    o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d+.02)}catch(e){}
+}
+const buzz=p=>{if(sound)try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
+const sPlace=()=>tone(220,.08,0,'square',.05);
+const sClear=(L,c)=>{const base=440*Math.pow(2,Math.min(c-1,6)/12);for(let i=0;i<Math.min(L+1,5);i++)tone(base*[1,1.25,1.5,2,2.5][i],.18,i*.06);buzz(L>1?[30,40,60]:40)};
+const sOver=()=>{[392,330,262,196].forEach((f,i)=>tone(f,.25,i*.14,'sawtooth',.06));buzz([80,60,120])};
+const IC={
+ on:'<svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.47 4.47 0 0 0 2.5-4zM14 3.23v2.06a7 7 0 0 1 0 13.42v2.06A9 9 0 0 0 14 3.23z"/></svg>',
+ off:'<svg viewBox="0 0 24 24"><path d="M16.5 12A4.5 4.5 0 0 0 14 8v2.18l2.45 2.45c.03-.2.05-.41.05-.63zM19 12c0 .94-.2 1.82-.54 2.64l1.51 1.51A8.8 8.8 0 0 0 21 12a9 9 0 0 0-7-8.77v2.06A7 7 0 0 1 19 12zM4.27 3 3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06a9 9 0 0 0 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4 9.91 6.09 12 8.18V4z"/></svg>'
+};
+function sndBtn(){$('bSnd').innerHTML=sound?IC.on:IC.off;$('bSnd').setAttribute('aria-label',sound?'Isključi zvuk':'Uključi zvuk')}
+$('bSnd').onclick=()=>{sound=!sound;try{localStorage.setItem(SKEY,sound?'1':'0')}catch(e){}sndBtn();if(sound)tone(660,.1)};
+
+function renderBoard(){
+  st.b.forEach((c,i)=>{const e=cellEls[i];e.className='cell'+(c?' f':'');e.style.setProperty('--k',c?c.k:'')});
+}
+const bevel='box-shadow:inset 0 -4px 0 rgba(0,0,0,.28),inset 0 3px 0 rgba(255,255,255,.45),0 0 0 1px rgba(0,0,0,.4)';
+function pieceHTML(q,s,g,cls){
+  const w=q.r[0].length;
+  return`<div class="${cls}" style="display:grid;grid-template-columns:repeat(${w},${s}px);grid-auto-rows:${s}px;gap:${g}px">`+
+    q.r.map(row=>[...row].map(c=>c==='#'?`<b style="background:${q.k};${bevel}"></b>`:'<b class="e"></b>').join('')).join('')+'</div>';
+}
+function renderTray(){
+  slots.forEach((el,i)=>{
+    const q=st.tray[i];el.classList.remove('up');
+    if(!q){el.innerHTML='';el.classList.remove('no');return}
+    const w=q.r[0].length,h=q.r.length,box=Math.min(el.clientWidth,el.clientHeight)-18;
+    const s=Math.max(8,Math.min(24,Math.floor((box-3*4)/Math.max(w,h,3))));
+    el.innerHTML=pieceHTML(q,s,3,'pc');
+    el.classList.toggle('no',!canFit(q.r));
+  });
+}
 function render(){
-tabs();clearInterval(tick);
-if(S.mode=='uci')return learn();
-if(S.mode=='igr')return players();
-if(S.mode=='tak')return C.stage=='setup'?tSetup():C.stage=='ready'?tReady():C.stage=='play'?play():tEnd();
-S.stage=='start'?start():S.stage=='play'?play():end();
+  renderBoard();renderTray();
+  const n=lvl(st.score);
+  $('hSc').textContent=fmt(st.score);$('hBest').textContent=fmt(Math.max(best,st.score));
+  $('hTier').textContent='težina '+n+(n>=MAXD?' (max)':'');
+  $('hBar').style.width=(n>=MAXD?100:(st.score%STEP)/STEP*100)+'%';
+  $('bUndo').disabled=!st.undo||st.undoUsed||busy||st.over;
+  $('bSwap').disabled=st.swapUsed||busy||st.over;
+  const done=X.lastGoal===today();
+  $('goal').innerHTML=done?`Dnevni cilj ispunjen · niz ${X.streak} ${X.streak===1?'dan':'dana'}`:`Dnevni cilj: ${fmt(DAILY)} bodova u jednoj igri${X.streak?` · niz ${X.streak} ${X.streak===1?'dan':'dana'}`:''}`;
+  $('goal').classList.toggle('ok',done);
 }
-function catBtns(sel){return `<div class="cats">${CATS.map(c=>`<button class="cat" data-c="${c[0]}" aria-pressed="${sel==c[0]}" ${c[3]?'':'disabled'}><b>${c[1]}</b><span>${c[2]}</span></button>`).join('')}</div>`}
 
-/* solo */
-function start(){
-const names=Object.keys(loadP());
-v.innerHTML=`<p class="q" style="margin-bottom:6px">Izaberi oblast i kreni</p><p style="color:var(--mut);margin:0">${N} pitanja, ${T} sekundi po pitanju. Brži odgovor donosi više bodova, a od trećeg tačnog odgovora zaredom bodovi se udvostručuju.</p>
-${catBtns(S.cat)}
-<label for="nm" style="font-weight:500">Tvoje ime, da se prati napredak (nije obavezno)</label>
-<div class="add"><input type="text" id="nm" list="nml" maxlength="24" value="${esc(S.name)}" placeholder="npr. Amina"><datalist id="nml">${names.map(n=>`<option value="${esc(n)}">`).join('')}</datalist></div>
-<button class="pri" id="go">Počni kviz</button>${getMiss().length?` <button class="tab" id="miss">Ponovi greške (${getMiss().length})</button>`:''}`;
-v.querySelectorAll('.cat').forEach(b=>b.onclick=()=>{S.cat=b.dataset.c;S.name=$('nm').value;render()});
-$('go').onclick=()=>{S.name=$('nm').value.trim();store.set('zk-name',S.name);Object.assign(S,{saved:0,stage:'play',items:build(S.cat,N),i:0,score:0,streak:0,right:0,log:[]});S.n=N;left=T;answered=false;render()};
-if($('miss'))$('miss').onclick=()=>{S.name=$('nm').value.trim();store.set('zk-name',S.name);const it=shuf(getMiss()).map(fromKey).filter(Boolean).slice(0,N);if(!it.length)return;Object.assign(S,{saved:0,stage:'play',items:it,n:it.length,i:0,score:0,streak:0,right:0,log:[],cat:S.cat});left=T;answered=false;render()};
+function fx(t){const d=document.createElement('div');d.className='fx';d.textContent=t;wrap.append(d);setTimeout(()=>d.remove(),1000)}
+
+function place(i,x,y){
+  st.undo=JSON.parse(JSON.stringify({b:st.b,tray:st.tray,score:st.score,combo:st.combo,bag:st.bag,bagN:st.bagN,lines:st.lines}));
+  const q=st.tray[i],cs=cellsOf(q.r),before=lvl(st.score);
+  cs.forEach(([dx,dy])=>{st.b[(y+dy)*N+x+dx]={k:q.k}});
+  st.tray[i]=null;
+  const F=full(st.b),L=F.rs.length+F.cs.length;
+  let gain=cs.length;
+  if(L){st.combo++;st.lines+=L;X.lines+=L;X.bestCombo=Math.max(X.bestCombo,st.combo);X.bestLines=Math.max(X.bestLines,L);
+    const g=Math.round(20*L*L*(1+.5*(st.combo-1)));gain+=g;fx('+'+g+(st.combo>1?'  combo ×'+st.combo:L>1?'  ×'+L+' linije':''));sClear(L,st.combo)}
+  else{st.combo=0;sPlace()}
+  st.score+=gain;
+  if(lvl(st.score)>before&&!L)fx('Težina '+lvl(st.score));
+  if(!L){after();return}
+  busy=1;renderBoard();
+  if(L>1){wrap.classList.remove('shake');void wrap.offsetWidth;wrap.classList.add('shake')}
+  const hit=lineCells(F);
+  hit.forEach(j=>cellEls[j].classList.add('boom'));
+  setTimeout(()=>{hit.forEach(j=>{st.b[j]=null});busy=0;
+    if(st.b.every(c=>!c)){st.score+=300;X.clean++;fx('Čista ploča! +300')}
+    after()},270);
+}
+function after(){
+  if(st.tray.every(q=>!q))deal();
+  if(st.score>=DAILY&&!st.daily){st.daily=1;
+    if(X.lastGoal!==today()){X.streak=X.lastGoal===yesterday()?X.streak+1:1;X.lastGoal=today();toast('Dnevni cilj ispunjen! Niz: '+X.streak)}}
+  saveX();checkAch();
+  render();saveGame();
+  if(!st.tray.some(q=>q&&canFit(q.r)))setTimeout(end,450);
+}
+function undo(){
+  if(!st.undo||st.undoUsed||busy)return;
+  Object.assign(st,st.undo);st.undo=null;st.undoUsed=1;st.over=0;closeOv();render();saveGame();tone(330,.12);
+}
+function swap(){
+  if(st.swapUsed||busy)return;
+  st.swapUsed=1;st.over=0;st.undo=null;deal();closeOv();render();saveGame();tone(520,.12);tone(780,.12,.08);
+  if(!st.tray.some(q=>q&&canFit(q.r)))setTimeout(end,450);
 }
 function end(){
-const rec=S.score>best;if(rec){best=S.score;store.set('zk-best',best);$('best').textContent=best}
-if(!S.saved){saveResult(S.name,S.score,S.right,S.n,false);S.saved=1}
-v.innerHTML=`<p style="margin:0;color:var(--mut)">${rec?'Novi najbolji rezultat!':'Kraj kviza · '+esc(catName(S.cat))}${S.name?' · '+esc(S.name):''}</p><div class="big">${S.score}</div><p>Tačnih odgovora: <b>${S.right} od ${S.n}</b></p>
-<button class="pri" id="again">Igraj ponovo</button> <button class="tab" id="toL">Pogledaj sve odgovore</button>${S.right<S.n?' <button class="tab" id="redo">Ponovi pogrešne</button>':''}
-${review(S.log)}`;
-$('again').onclick=()=>{S.stage='start';S.saved=0;render()};
-if($('redo'))$('redo').onclick=()=>{const it=S.items.filter((q,i)=>!S.log[i][3]).map(q=>q.k).map(fromKey).filter(Boolean);Object.assign(S,{saved:0,stage:'play',items:it,n:it.length,i:0,score:0,streak:0,right:0,log:[]});left=T;answered=false;render()};$('toL').onclick=()=>{S.mode='uci';render()};
+  if(st.over||st.tray.some(q=>q&&canFit(q.r)))return;
+  st.over=1;
+  const canUndo=st.undo&&!st.undoUsed,canSwap=!st.swapUsed;
+  render();sOver();
+  if(canUndo||canSwap){
+    show(`<h2>Nema mjesta!</h2><p>Nijedan od preostalih blokova ne stane na ploču. Imaš još spas:</p>
+      <div class="row">${canSwap?'<button class="y" data-act="swap">Zamijeni blokove</button>':''}${canUndo?'<button data-act="undo">Vrati zadnji potez</button>':''}</div>
+      <p style="margin-top:14px"><button class="link" data-act="finish">Ne, završi igru</button></p>`,1);
+    return;
+  }
+  finish();
 }
-const review=log=>`<ul class="rev">${log.map(l=>`<li class="${l[3]?'v':'x'}">${esc(l[0])}<br><b>${esc(l[1])}</b>${l[3]?'':` <span style="color:var(--mut)">· odgovor: ${esc(l[2]??'bez odgovora')}</span>`}</li>`).join('')}</ul>`;
+function finish(){
+  st.over=1;
+  const rec=st.score>best;if(rec){best=st.score;saveBest()}
+  X.games++;X.total+=st.score;saveX();checkAch();ls.del(GKEY);
+  render();
+  if(rec)LB.submit(best);
+  const next=THEMES.find(t=>t.need>best);
+  show(`<h2>${rec?'Novi rekord!':'Kraj igre'}</h2>
+    <p class="num">${fmt(st.score)}</p>
+    <p>${rec?'Prestigao si svoj stari rekord.':'Rekord: '+fmt(best)+' bodova'}<br><span class="mut">${st.lines} očišćenih linija${next?` · nova tema „${next.name}” na ${fmt(next.need)} bodova`:''}</span></p>
+    <div class="row"><button class="y" data-act="new">Igraj ponovo</button><button data-act="menu">Meni</button></div>`);
+}
+function show(h,keep){$('card').innerHTML=h;$('ov').classList.add('on');$('card').querySelector('button')?.focus()}
+function closeOv(){$('ov').classList.remove('on')}
 
-/* zajedničko pitanje */
-function cur(){
-if(S.mode=='tak'){const P=C.players.length,p=C.players[C.i%P];return{who:p,q:C.items[C.i],hud:`<span class="pill g">${esc(p.n)}</span><span class="pill">Pitanje ${Math.floor(C.i/P)+1}/${C.per}</span>`}}
-return{who:S,q:S.items[S.i],hud:`<span class="pill">${esc(catName(S.cat))}</span><span class="pill">Pitanje ${S.i+1}/${S.n}</span>`};
+/* ---------- menu: stats, medals, themes, leaderboard ---------- */
+function menu(tab){
+  tab=tab||'stat';
+  const tabs=[['stat','Statistika'],['ach','Medalje'],['tema','Teme'],['lb','Rang lista']];
+  let body='';
+  if(tab==='stat'){
+    const avg=X.games?Math.round(X.total/X.games):0;
+    body=`<div class="stats">${[['Rekord',fmt(best)],['Odigrane igre',fmt(X.games)],['Prosjek',fmt(avg)],['Očišćene linije',fmt(X.lines)],['Najveći combo','×'+X.bestCombo],['Dnevni niz',X.streak+(X.streak===1?' dan':' dana')]].map(([a,b])=>`<div><small>${a}</small><b>${b}</b></div>`).join('')}</div>`;
+  }else if(tab==='ach'){
+    const n=ACH.filter(a=>X.ach[a[0]]).length;
+    body=`<p class="mut">${n} od ${ACH.length} osvojeno</p><div class="ach">${ACH.map(([id,name,desc])=>`<div class="${X.ach[id]?'got':''}"><b>${name}</b><small>${desc}</small></div>`).join('')}</div>`;
+  }else if(tab==='tema'){
+    body=`<p class="mut">Nove teme otključavaš boljim rekordom.</p><div class="themes">${THEMES.map(t=>{const ok=best>=t.need;return`<button data-theme="${t.id}" class="${t.id===theme?'cur':''}" ${ok?'':'disabled'} style="background:${t.bg};color:${t.acc};box-shadow:inset 0 0 0 3px ${t.id===theme?t.acc:t.cell}"><span>${t.name}</span><small>${ok?(t.id===theme?'odabrano':'odaberi'):'rekord '+fmt(t.need)}</small></button>`}).join('')}</div>`;
+  }else{
+    body=LB.html();
+  }
+  show(`<h2>Meni</h2><div class="tabs">${tabs.map(([id,l])=>`<button data-tab="${id}" class="${id===tab?'cur':''}">${l}</button>`).join('')}</div><div class="tabbody">${body}</div>
+    <div class="row" style="margin-top:16px">${st.over?'<button class="y" data-act="new">Nova igra</button>':'<button class="y" data-act="close">Nastavi igru</button><button data-act="ask">Nova igra</button>'}</div>`);
+  if(tab==='lb')LB.load();
 }
-function play(){
-const {who,q,hud}=cur();
-v.innerHTML=`<div class="hud">${hud}<span class="pill">Bodovi: <b id="sc">${who.score}</b></span><span class="pill">Niz: ${who.streak}${who.streak>=2?' · ×2':''}</span><span class="pill" id="tl">${left}s</span></div>
-<div class="timer"><i id="bar" style="width:${left/T*100}%"></i></div>
-<p class="q">${esc(q.q)}</p><div class="opts">${q.o.map(o=>`<button class="opt">${esc(o)}</button>`).join('')}</div><div id="fb"></div>${ctrl()}`;
-bindCtrl();
-const bs=[...v.querySelectorAll('.opt')];
-bs.forEach(b=>b.onclick=()=>pick(b.textContent,bs));
-if(!answered)tick=setInterval(()=>{left--;$('tl').textContent=left+'s';$('bar').style.width=left/T*100+'%';if(left<=0)pick(null,bs)},1000);
-}
-function pick(a,bs){
-if(answered)return;answered=true;clearInterval(tick);
-const {who,q}=cur(),ok=a===q.a;let pts=0;
-if(ok){who.streak++;who.right++;pts=(100+left*5)*(who.streak>=3?2:1);who.score+=pts}else who.streak=0;
-who.log.push([q.q,q.a,a,ok]);markMiss(q.k,ok);
-bs.forEach(b=>{b.disabled=true;if(b.textContent===q.a)b.classList.add('ok');else if(b.textContent===a)b.classList.add('bad')});
-$('sc').textContent=who.score;
-const tak=S.mode=='tak',last=tak?C.i+1>=C.items.length:S.i+1>=S.n;
-let nxt=last?'Pogledaj rezultat':'Sljedeće pitanje';
-if(tak&&!last)nxt='Sljedeći igrač: '+C.players[(C.i+1)%C.players.length].n;
-$('fb').innerHTML=`<div class="exp"><b>${ok?'Tačno! +'+pts:a===null?'Isteklo vrijeme.':'Netačno.'}</b> ${esc(q.e)}<div class="src">Izvor: ${esc(q.s)}</div></div><div class="row"><button class="pri" id="nx">${esc(nxt)}</button></div>`;
-$('nx').onclick=()=>{left=T;answered=false;
-if(tak){C.i++;C.stage=C.i>=C.items.length?'end':'ready'}else{S.i++;if(S.i>=S.n)S.stage='end'}
-render()};
-$('nx').focus();
-}
+$('ov').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.act;
+  if(b.dataset.tab)return menu(b.dataset.tab);
+  if(b.dataset.theme){theme=b.dataset.theme;ls.set(TKEY,theme);applyTheme();return menu('tema')}
+  if(a==='new')newGame();else if(a==='undo')undo();else if(a==='swap')swap();else if(a==='finish')finish();
+  else if(a==='menu')menu();else if(a==='close')closeOv();else if(a==='login')LB.login();else if(a==='logout')LB.logout();
+  else if(a==='ask')show(`<h2>Nova igra?</h2><p>Trenutna igra (${fmt(st.score)} bodova) se prekida.</p><div class="row"><button class="y" data-act="new">Da, kreni ispočetka</button><button data-act="close">Nastavi</button></div>`);
+});
+$('bUndo').onclick=undo;$('bSwap').onclick=swap;$('bMenu').onclick=()=>menu();
 
-/* takmičenje */
-function tSetup(){
-const saved=Object.keys(loadP()).filter(n=>!C.players.some(p=>p.n==n));
-v.innerHTML=`<p class="q" style="margin-bottom:6px">Takmičenje</p><p style="color:var(--mut);margin:0">Igrači odgovaraju na smjenu na istom uređaju. Na kraju se vidi rang lista, a rezultat se upisuje svakom igraču.</p>
-<h2>Igrači (${C.players.length}/8)</h2>${C.players.length?'<p style="color:var(--mut);margin:0;font-size:14px">Dodirni ime da ga ukloniš.</p>':''}
-<div class="chips">${C.players.map((p,i)=>`<button class="chip on" data-r="${i}" aria-label="Ukloni ${esc(p.n)}">${esc(p.n)} ✕</button>`).join('')||'<span style="color:var(--mut)">Dodaj najmanje dva igrača.</span>'}</div>
-${C.players.length?`<button class="lnk" id="clr">${arm=='clr'?'Sigurno ukloniti sve?':'Ukloni sve igrače'}</button>`:''}
-<form class="add" id="af"><input type="text" id="pn" maxlength="24" placeholder="Ime igrača" aria-label="Ime igrača"><button class="tab" type="submit">Dodaj</button></form>
-${saved.length?`<div class="chips"><span style="color:var(--mut);align-self:center">Raniji igrači:</span>${saved.map(n=>`<button class="chip" data-a="${esc(n)}">+ ${esc(n)}</button>`).join('')}</div>`:''}
-<h2>Oblast</h2>${catBtns(C.cat)}
-<h2>Pitanja po igraču</h2><div class="chips">${[3,5,10].map(n=>`<button class="chip ${C.per==n?'on':''}" data-p="${n}">${n}</button>`).join('')}</div>
-<div style="margin-top:20px"><button class="pri" id="tgo" ${C.players.length<2?'disabled style="opacity:.5"':''}>Počni takmičenje</button></div>`;
-const add=n=>{n=n.trim();if(n&&C.players.length<8&&!C.players.some(p=>p.n.toLowerCase()==n.toLowerCase()))C.players.push({n});render();$('pn')?.focus()};
-if($('clr'))$('clr').onclick=()=>{if(arm=='clr'){C.players=[];arm=''}else{arm='clr';setTimeout(()=>{if(arm=='clr'){arm='';render()}},4000)}render()};
-$('af').onsubmit=e=>{e.preventDefault();add($('pn').value)};
-v.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>add(b.dataset.a));
-v.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{C.players.splice(+b.dataset.r,1);render()});
-v.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{C.per=+b.dataset.p;render()});
-v.querySelectorAll('.cat').forEach(b=>b.onclick=()=>{C.cat=b.dataset.c;render()});
-$('tgo').onclick=()=>{if(C.players.length<2)return;tStart()};
-}
-function tStart(){
-C.players.forEach(p=>Object.assign(p,{score:0,right:0,streak:0,log:[]}));
-C.items=build(C.cat,C.per*C.players.length);C.i=0;C.stage='ready';C.saved=0;render();
-}
-function board(){
-const s=[...C.players].sort((a,b)=>b.score-a.score),mx=Math.max(1,...s.map(p=>p.score));
-return `<div class="rank">${s.map((p,i)=>`<div class="rk ${p.score===s[0].score&&p.score>0?'w':''}"><span class="n">${s.findIndex(x=>x.score===p.score)+1}.</span><div><b>${esc(p.n)}</b> <span style="color:var(--mut);font-size:14px">tačno: ${p.right}</span><div class="bar"><i style="width:${p.score/mx*100}%"></i></div></div><span class="p">${p.score}</span></div>`).join('')}</div>`;
-}
-function tReady(){
-const P=C.players.length,p=C.players[C.i%P];
-v.innerHTML=`<p style="margin:0;color:var(--mut)">${esc(catName(C.cat))} · pitanje ${Math.floor(C.i/P)+1} od ${C.per}</p><p style="margin:14px 0 0">Na redu je</p><div class="who">${esc(p.n)}</div>
-<button class="pri" id="rdy">Spreman sam</button>${C.i?board():''}${ctrl()}`;
-bindCtrl();
-$('rdy').onclick=()=>{C.stage='play';left=T;answered=false;render()};$('rdy').focus();
-}
-function tEnd(){
-const top=Math.max(...C.players.map(p=>p.score)),win=C.players.filter(p=>p.score===top&&top>0);
-if(!C.saved){C.players.forEach(p=>saveResult(p.n,p.score,p.right,C.per,win.includes(p)));C.saved=1}
-v.innerHTML=`<p style="margin:0;color:var(--mut)">Kraj takmičenja · ${esc(catName(C.cat))}</p>
-<div class="who">${win.length?(win.length>1?'Neriješeno: ':'Pobjednik: ')+win.map(p=>esc(p.n)).join(' i '):'Nema pobjednika'}</div>
-${board()}
-<button class="pri" id="rev">Revanš</button> <button class="tab" id="new">Novi igrači</button>
-<details><summary>Pregled odgovora</summary>${C.players.map(p=>`<h2>${esc(p.n)}</h2>${review(p.log)}`).join('')}</details>`;
-$('rev').onclick=tStart;$('new').onclick=()=>{C.stage='setup';render()};
-}
-
-/* igrači */
-function players(){
-const P=loadP(),rows=Object.entries(P).sort((a,b)=>b[1].pts-a[1].pts);
-v.innerHTML=`<p class="q" style="margin-bottom:6px">Rang lista igrača</p><p style="color:var(--mut);margin:0">Svaki završeni kviz i takmičenje upisuju se ovdje. Podaci su sačuvani u ovom pregledniku na ovom uređaju.</p>
-${rows.length?`<div class="scroll" style="margin-top:16px"><table style="min-width:640px"><thead><tr><th>#</th><th>Igrač</th><th>Bodovi ukupno</th><th>Najbolji</th><th>Igara</th><th>Tačnost</th><th>Pobjede</th><th>Zadnji put</th><th></th></tr></thead><tbody>
-${rows.map(([n,p],i)=>`<tr><td>${i+1}</td><td><b>${esc(n)}</b></td><td>${p.pts}</td><td>${p.best}</td><td>${p.g}</td><td>${p.a?Math.round(p.r/p.a*100):0}%</td><td>${p.w}</td><td>${esc(p.last)}</td><td><button class="lnk" data-d="${esc(n)}">${delArm===n?'Sigurno obrisati?':'Obriši'}</button></td></tr>`).join('')}</tbody></table></div>`
-:'<p style="margin-top:16px">Još nema igrača. Upiši ime prije kviza ili pokreni takmičenje.</p>'}`;
-v.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{const n=b.dataset.d;if(delArm===n){const P=loadP();delete P[n];store.set('zk-players',P);delArm=''}else delArm=n;render()});
-}
-
-/* učenje */
-const QL=[["Broj sura","Kur'an ima 114 sura, od El-Fatihe do En-Nasa."],["Prva sura","El-Fatiha (Pristup) je prva sura u Mushafu."],["Najduža sura","El-Bekare (Krava) je najduža sura, sa 286 ajeta."],["Sura El-Fatiha","El-Fatiha ima sedam ajeta."],["Posljednja sura","En-Nas (Ljudi) je 114. i posljednja sura u Mushafu."],["Sura El-Ihlas","El-Ihlas ima četiri ajeta."],["Sura bez Bismille","Et-Tevba je jedina sura koja ne počinje s Bismillom."],["Sura Merjem","Sura Merjem nazvana je po Merjemi, majci Isaa a.s."],["Ajetul-kursija","Ajetul-kursija je 255. ajet sure El-Bekare."],["Džuzovi","Kur'an je radi učenja podijeljen na 30 džuzova."],["Pet temelja islama","Islam je izgrađen na pet temelja: šehadetu, namazu, zekatu, postu ramazana i hadžu."],["Šest imanskih šarta","Vjerovanje u Allaha, Njegove meleke, knjige, poslanike, Sudnji dan i kader."],["Mjesec posta","Ramazan je mjesec u kojem je počelo objavljivanje Kur'ana i u kojem se posti."],["Noć Kadr","Lejletul-kadr je bolja od hiljadu mjeseci."],["Pet dnevnih namaza","Pet dnevnih namaza propisano je u noći Miradža."],["Prva objava","Prvo su objavljeni početni ajeti sure El-Alek: „Čitaj, u ime Gospodara tvoga…”"],["Kibla","Muslimani se u namazu okreću prema Kabi u Mekki."],["Abdest","Prije namaza uzima se abdest: pranje lica, ruku do laktova, potiranje glave i pranje nogu."],["Junus a.s.","Junusa a.s. progutala je velika riba, pa se pokajao Allahu."],["Gradnja Kabe","Ibrahim i Ismail a.s. podigli su temelje Kabe uz dovu."],["Zebur","Allah je Davudu a.s. dao Zebur."],["Indžil","Allah je Isau a.s. dao Indžil."],["Pečat poslanika","Muhammed a.s. je Allahov Poslanik i pečat vjerovjesnika."],["Hidžra","Poslanik a.s. učinio je hidžru iz Mekke u Medinu, a od nje se računa hidžretski kalendar."]];
-const HL=[
-["Nijet","Djela se vrednuju prema namjerama","„Djela se vrednuju samo prema namjerama i svakom čovjeku pripada samo ono što je naumio.”"],
-["Ljubav prema bratu","Znak potpunog imana","„Niko od vas neće potpuno vjerovati sve dok ne bude želio svome bratu ono što želi sebi.”"],
-["Ko je musliman","Sigurnost od jezika i ruke","„Musliman je onaj od čijeg su jezika i ruke sigurni muslimani.”"],
-["Čuvanje jezika","Govori dobro ili šuti","„Ko vjeruje u Allaha i Sudnji dan, neka govori dobro ili neka šuti.”"],
-["Savjet o srdžbi","Kratak savjet, više puta ponovljen","Jedan čovjek je rekao Poslaniku a.s.: „Posavjetuj me.” On mu je rekao: „Ne ljuti se.” Čovjek je to ponovio više puta, a on je svaki put odgovarao: „Ne ljuti se.”"],
-["Učenje Kur'ana","Najbolji među ljudima","„Najbolji od vas je onaj ko nauči Kur'an i podučava mu druge.”"],
-["Čistoća","Pola imana","„Čistoća je pola imana.”"],
-["Lijepa riječ","I riječ može biti sadaka","„Lijepa riječ je sadaka.”"],
-["Post ramazana","Oprost prethodnih grijeha","„Ko posti ramazan iz vjerovanja i nadajući se Allahovoj nagradi, bit će mu oprošteni njegovi prethodni grijesi.”"],
-["Namaz u džematu","Dvadeset sedam stepeni više","„Namaz u džematu vrjedniji je od namaza pojedinca za dvadeset sedam stepeni.”"],
-["Šta Allah gleda","Srce i djela, a ne izgled","„Allah ne gleda u vaše likove ni u vaše imetke, nego gleda u vaša srca i vaša djela.”"],
-["Upućivanje na dobro","Ista nagrada kao za djelo","„Ko ukaže na dobro, ima nagradu kao i onaj ko ga učini.”"],
-["Djela nakon smrti","Tri stvari koje ne prestaju","„Kad čovjek umre, prestaju njegova djela osim triju: trajne sadake, znanja od kojeg se ima koristi i dobrog djeteta koje za njega dovi.”"],
-["Prava snaga","Savladati sebe u srdžbi","„Nije jak onaj ko obara druge u hrvanju, nego je jak onaj ko se savlada kad se rasrdi.”"],
-["Milost","Milost se vraća milošću","„Ko ne bude milostiv, prema njemu neće biti milosti.”"],
-["Allahova lijepa imena","Devedeset devet imena","„Allah ima devedeset devet imena, stotinu manje jedno. Ko ih pobroji, ući će u Džennet.”"],
-["Halal i haram","Čuvanje od sumnjivog","„Halal je jasan i haram je jasan, a između njih su sumnjive stvari koje mnogi ljudi ne znaju. Ko se sačuva sumnjivog, sačuvao je svoju vjeru i čast.”"],
-["Vjera je savjet","Iskrenost prema svima","„Vjera je savjet.” Upitali smo: „Prema kome?” Rekao je: „Prema Allahu, Njegovoj Knjizi, Njegovom Poslaniku, vođama muslimana i svim muslimanima.”"],
-["Dvije drage riječi","Posljednji hadis u Buharijinom Sahihu","„Dvije riječi su lahke na jeziku, teške na vagi i drage Milostivom: Subhanallahi ve bihamdihi, subhanallahil-azim.”"],
-["Stid","Ogranak imana","„Iman ima više od šezdeset ogranaka (u Muslimovoj predaji: više od sedamdeset), a stid je ogranak imana.”"],
-["Ustrajnost","Malo, ali stalno","„Allahu su najdraža djela ona koja su stalna, makar bila mala.”"],
-["Olakšavanje","Ne odbijajte ljude","„Olakšavajte, a ne otežavajte; radujte, a ne odbijajte.”"],
-["Imam Buhari","Sakupljač Sahiha el-Buhari","Muhammed ibn Ismail el-Buhari (umro 256. h.g.) sakupio je Sahih el-Buhari, najpoznatiju zbirku vjerodostojnih hadisa."],
-["Imam Muslim","Sakupljač Sahiha Muslim","Muslim ibn el-Hadždžadž (umro 261. h.g.), učenik imama Buharije, sakupio je zbirku Sahih Muslim."],
-["Zabrana varanja","Ko vara, nije od nas","„Ko nas vara, nije od nas.”"],
-["Loše mišljenje","Sumnjičenje je najlažniji govor","„Čuvajte se sumnjičenja, jer je sumnjičenje najlažniji govor.”"],
-["Selam","Put do međusobne ljubavi","„Nećete ući u Džennet dok ne budete vjerovali, a nećete vjerovati dok se ne budete voljeli. Hoćete li da vas uputim na nešto što, kad budete činili, zavoljet ćete se? Širite selam među sobom.”"],
-["Prava muslimana","Pet dužnosti prema bratu","„Pravo muslimana nad muslimanom je pet stvari: odgovoriti na selam, obići bolesnog, ispratiti dženazu, odazvati se pozivu i nazdraviti onome ko kihne.”"],
-["Put do Dženneta","Trud naspram strasti","„Vatra je okružena strastima, a Džennet je okružen onim što je duši teško.”"],
-["Traženje znanja","Put prema Džennetu","„Ko krene putem tražeći znanje, Allah će mu olakšati put do Dženneta.”"],
-["Dobro djelo","Svako dobro je sadaka","„Svako dobro djelo je sadaka.”"],
-["Davanje","Gornja ruka je bolja","„Gornja ruka je bolja od donje ruke.” Gornja je ona koja daje, a donja ona koja traži."],
-["Allahova hladovina","Sedmorica na Sudnjem danu","„Sedmoricu će Allah zakloniti Svojom hladovinom na Dan kad ne bude druge hladovine osim Njegove: pravednog vladara, mladića koji je odrastao u ibadetu Allahu, čovjeka čije je srce vezano za džamije, dvojicu koji se vole radi Allaha…”"],
-["Namaz","Granica vjere","„Između čovjeka i širka i kufra je ostavljanje namaza.”"],
-["Lijep ahlak","Mjerilo najboljih","„Najbolji od vas su oni koji imaju najljepši ahlak.”"],
-["Bratstvo vjernika","Kao jedna građevina","„Vjernik je prema vjerniku kao građevina čiji dijelovi jedni druge podupiru.” Pritom je isprepleo prste."],
-["Zajedništvo","Kao jedno tijelo","„Primjer vjernika u njihovoj međusobnoj ljubavi, samilosti i suosjećanju je kao primjer jednog tijela: kad jedan njegov dio oboli, cijelo tijelo bdije i grozniči.”"],
-["Džamije","Najdraža mjesta Allahu","„Allahu su najdraža mjesta džamije, a najmrža su Mu pijace.”"],
-["Misvak","Sunnet pri svakom namazu","„Da ne otežam svom ummetu, naredio bih im da koriste misvak pri svakom namazu.”"],
-["Gradnja džamije","Kuća u Džennetu","„Ko sagradi džamiju tražeći Allahovo zadovoljstvo, Allah će mu sagraditi kuću u Džennetu.”"],
-["Kraj sure El-Bekare","Dovoljni onome ko ih uči noću","„Ko noću prouči posljednja dva ajeta sure El-Bekare, bit će mu dovoljna.”"],
-["Sura El-Ihlas","Trećina Kur'ana","O suri „Kul huvallahu ehad” Poslanik a.s. je rekao: „Tako mi Onoga u čijoj je ruci moja duša, ona je jednaka trećini Kur'ana.”"],
-["Sadaka","Ne umanjuje imetak","„Sadaka ne umanjuje imetak. Allah robu koji prašta samo povećava ugled, a ko se ponizi radi Allaha, Allah ga uzdigne.”"],
-["Rodbinske veze","Opomena onome ko ih prekida","„Neće ući u Džennet onaj ko prekida rodbinske veze.”"],
-["Rodbinske veze","Šira opskrba i duži život","„Ko želi da mu se proširi opskrba i produži život, neka održava rodbinske veze.”"],
-["Sabah i ikindija","Dva hladna namaza","„Ko klanja dva hladna namaza, ući će u Džennet.” To su sabah i ikindija."],
-["Mijenjanje lošeg","Rukom, jezikom, srcem","„Ko od vas vidi nešto loše, neka to promijeni svojom rukom; ako ne može, onda jezikom; a ako ne može, onda srcem, a to je najslabiji iman.”"],
-["Ljepota","Allah voli ljepotu","„Allah je lijep i voli ljepotu.”"],
-["Petak (džuma)","Najbolji dan","„Najbolji dan u kojem izlazi sunce je petak: tog dana je stvoren Adem, tog dana je uveden u Džennet i tog dana je iz njega izveden.”"],
-["Zikr","Oprost grijeha","„Ko kaže ‘Subhanallahi ve bihamdihi’ sto puta u danu, bit će mu oprošteni grijesi, makar ih bilo koliko morske pjene.”"]];
-function learnItems(c){
-if(c=='ime')return NM.map((x,i)=>({k:'ime:'+i,n:i+1,f:x[0],a:x[1]}));
-if(c=='had')return H.map((q,i)=>({k:q[0],n:i+1,f:HL[i][0],p:HL[i][1],x:HL[i][2],s:q[4]}));
-return Q.map((q,i)=>({k:q[0],n:i+1,f:QL[i][0],x:QL[i][1],s:q[4]}));
-}
-const norm=t=>String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'dj');
-function learn(){
-if(S.cat=='mix')S.cat='isl';
-const nm=S.cat=='ime',cnt=new Set(getMiss()),L=learnItems(S.cat),mc=L.filter(x=>cnt.has(x.k)).length;
-v.innerHTML=`<div class="lc">${CATS.filter(c=>c[3]&&c[0]!='mix').map(c=>`<button class="tab" data-l="${c[0]}" aria-pressed="${S.cat==c[0]}">${c[1]}</button>`).join('')}</div>
-<div class="chips" role="group" aria-label="Prikaz">${[['kartice','Kartice'],['popis','Popis']].map(([k,l])=>`<button class="chip ${S.lv==k?'on':''}" data-v="${k}">${l}</button>`).join('')}</div>
-<div class="add"><input type="text" id="lq" value="${esc(S.lq)}" placeholder="Pretraži po riječi ili izvoru" aria-label="Pretraga"></div>
-${mc?`<label style="display:flex;gap:8px;align-items:center;min-height:44px"><input type="checkbox" id="lm" ${S.lm?'checked':''} style="width:20px;height:20px"> Prikaži samo ono što sam pogriješio u kvizu (${mc})</label>`:''}
-<p id="lc" style="color:var(--mut);margin:6px 0 0"></p>
-${nm?`<p class="src" style="margin:4px 0 0">Izvor: ${esc(NSRC)}</p>`:''}
-<div id="ll"></div>`;
-const draw=()=>{
-const t=norm(S.lq.trim()),f=L.filter(x=>(!S.lm||cnt.has(x.k))&&(!t||norm([x.f,x.a,x.p,x.x,x.s].join(' ')).includes(t)));
-$('lc').textContent=`Prikazano ${f.length} od ${L.length}`;
-const ll=$('ll');
-if(S.lv=='kartice'){ll.className='';
-if(!f.length){ll.innerHTML='<p>Nema rezultata.</p>';return}
-S.li=Math.min(Math.max(S.li,0),f.length-1);const x=f[S.li],m=cnt.has(x.k);
-ll.innerHTML=`<div class="fc${m?' mi':''}"><div class="ft"><span>${S.li+1} / ${f.length}</span><p class="q">${esc(x.f)}</p>${x.p?`<p class="sub">${esc(x.p)}</p>`:''}</div><div class="fbk">${nm?`<div class="ans">${esc(x.a)}</div>`:`<p class="hx">${esc(x.x)}</p>`}${x.s?`<div class="src">Izvor: ${esc(x.s)}</div>`:''}${m?'<span class="tag">Za ponoviti</span>':''}</div></div>
-<div class="lnav"><button class="tab" id="pv">← Prethodna</button><button class="tab" id="nv">Sljedeća →</button></div>`;
-$('pv').onclick=()=>{S.li=(S.li-1+f.length)%f.length;draw()};$('nv').onclick=()=>{S.li=(S.li+1)%f.length;draw()};
-let sx=null;const fc=ll.querySelector('.fc');fc.ontouchstart=e=>sx=e.touches[0].clientX;fc.ontouchend=e=>{if(sx===null)return;const d=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(d)>50)(d<0?$('nv'):$('pv')).click()};
-return}
-ll.className=nm?'names':'llist';
-ll.innerHTML=f.length?f.map(x=>nm
-?`<div${cnt.has(x.k)?' class="mi"':''}><small>${x.n}.</small><b>${esc(x.f)}</b>${esc(x.a)}</div>`
-:`<article${cnt.has(x.k)?' class="mi"':''}><p class="lq"><span>${x.n}.</span> ${esc(x.f)}</p>${x.p?`<p class="la">${esc(x.p)}</p>`:''}<p class="le hx">${esc(x.x)}</p><p class="src">Izvor: ${esc(x.s)}</p>${cnt.has(x.k)?'<span class="tag">Za ponoviti</span>':''}</article>`).join('')
-:'<p>Nema rezultata.</p>';
+/* ---------- online leaderboard (Firebase, free plan) ----------
+   Paste your Firebase web config here to switch it on. Without it the game works fully offline. */
+const FIREBASE_CONFIG={
+  apiKey:"AIzaSyDucxg7s3rINjjsfTTKwxl_7q8cvs0dmOc",
+  authDomain:"blok-udar.firebaseapp.com",
+  projectId:"blok-udar",
+  storageBucket:"blok-udar.firebasestorage.app",
+  messagingSenderId:"977268966770",
+  appId:"1:977268966770:web:5a38358caeaddca87049eb"
 };
-draw();
-$('lq').oninput=e=>{S.lq=e.target.value;S.li=0;draw()};
-if($('lm'))$('lm').onchange=e=>{S.lm=e.target.checked;S.li=0;draw()};
-v.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{S.lv=b.dataset.v;store.set('zk-view',S.lv);render()});
-v.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{S.cat=b.dataset.l;S.lq='';S.lm=false;S.li=0;render()});
+const LB={
+  ok:false,user:null,rows:null,err:'',
+  async init(){
+    if(!FIREBASE_CONFIG||location.protocol==='file:')return;
+    try{
+      const v='10.12.2',src=n=>new Promise((res,rej)=>{const s=document.createElement('script');s.src=`https://www.gstatic.com/firebasejs/${v}/firebase-${n}-compat.js`;s.onload=res;s.onerror=rej;document.head.append(s)});
+      await src('app');await src('auth');await src('firestore');
+      firebase.initializeApp(FIREBASE_CONFIG);this.ok=true;
+      firebase.auth().getRedirectResult().catch(()=>{});
+      firebase.auth().onAuthStateChanged(u=>{this.user=u;if(u&&best)this.submit(best);if($('lbBox'))this.load()});
+    }catch(e){this.err='Rang lista radi u online verziji igre (na tvom linku), uz internet.'}
+  },
+  login(){
+    const p=new firebase.auth.GoogleAuthProvider();
+    firebase.auth().signInWithPopup(p).catch(()=>firebase.auth().signInWithRedirect(p));
+  },
+  logout(){firebase.auth().signOut();menu('lb')},
+  async submit(score){
+    if(!this.ok||!this.user)return;
+    try{
+      const ref=firebase.firestore().collection('scores').doc(this.user.uid),doc=await ref.get();
+      if(doc.exists&&doc.data().best>=score)return;
+      await ref.set({name:(this.user.displayName||'Igrač').split(' ')[0].slice(0,20),best:Math.floor(score),updated:firebase.firestore.FieldValue.serverTimestamp()});
+    }catch(e){}
+  },
+  html(){
+    if(!FIREBASE_CONFIG)return'<p class="mut">Rang lista još nije uključena. Kad igra bude postavljena na internet, ovdje ćeš vidjeti najbolje igrače i moći se prijaviti preko Googla.</p>';
+    if(location.protocol==='file:')return'<p class="mut">Rang lista radi samo u online verziji igre.</p>';
+    if(!this.ok)return`<p class="mut">${this.err||'Učitavam…'}</p>`;
+    const acc=this.user?`<p class="mut">Prijavljen kao ${esc(this.user.displayName||'')} · <button class="link" data-act="logout">odjava</button></p>`:'<p><button class="y" data-act="login">Prijavi se preko Googla</button></p><p class="mut">Prijavi se da se tvoj rekord upiše na listu.</p>';
+    return acc+'<div id="lbBox"><p class="mut">Učitavam…</p></div>';
+  },
+  async load(){
+    if(!this.ok)return;
+    try{
+      const q=await firebase.firestore().collection('scores').orderBy('best','desc').limit(25).get();
+      const box=$('lbBox');if(!box)return;
+      let i=0;box.innerHTML='<ol class="lb">'+q.docs.map(d=>{i++;const r=d.data(),me=this.user&&d.id===this.user.uid;return`<li class="${me?'me':''}"><span>${i}.</span><b>${esc(r.name)}</b><em>${fmt(r.best|0)}</em></li>`}).join('')+'</ol>'+(q.empty?'<p class="mut">Još nema rezultata. Budi prvi!</p>':'');
+    }catch(e){const box=$('lbBox');if(box)box.innerHTML='<p class="mut">Rang lista se ne može učitati.</p>'}
+  }
+};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* dragging */
+function pitch(){const a=cellEls[0].getBoundingClientRect(),b=cellEls[1].getBoundingClientRect();return{a,s:a.width,p:b.left-a.left}}
+function ghost(){
+  renderBoard();
+  if(!drag||drag.x<0)return;
+  const{q,x,y}=drag,tmp=st.b.slice();
+  cellsOf(q.r).forEach(([dx,dy])=>{const j=(y+dy)*N+x+dx;tmp[j]={k:q.k};cellEls[j].classList.add('g');cellEls[j].style.setProperty('--k',q.k)});
+  lineCells(full(tmp)).forEach(j=>cellEls[j].classList.add('hot'));
 }
-document.addEventListener('keydown',e=>{if(S.mode=='uci'&&e.key=='ArrowRight')$('nv')?.click();if(S.mode=='uci'&&e.key=='ArrowLeft')$('pv')?.click()});
-document.querySelectorAll('nav .tab').forEach(b=>b.onclick=()=>{S.mode=b.dataset.m;arm='';render()});
-render();
+tray.addEventListener('pointerdown',e=>{
+  const sl=e.target.closest('.slot');if(!sl||busy||!st||st.over||drag)return;
+  const i=+sl.dataset.i,q=st.tray[i];if(!q)return;
+  e.preventDefault();
+  const m=pitch(),g=m.p-m.s,w=q.r[0].length*m.p-g,h=q.r.length*m.p-g;
+  const fl=document.createElement('div');fl.className='float';fl.innerHTML=pieceHTML(q,m.s,g,'pcf');document.body.append(fl);
+  drag={i,q,fl,w,h,m,lift:e.pointerType==='mouse'?h/2:h+Math.max(28,m.s),x:-1,y:-1,sl};
+  sl.classList.add('up');
+  try{sl.setPointerCapture(e.pointerId)}catch(_){}
+  move(e);
+});
+function move(e){
+  if(!drag)return;
+  const{w,lift,fl,m,q}=drag,L=e.clientX-w/2,T=e.clientY-lift;
+  fl.style.transform=`translate(${L}px,${T}px)`;
+  const x=Math.round((L-m.a.left)/m.p),y=Math.round((T-m.a.top)/m.p);
+  const ok=fits(st.b,q.r,x,y),nx=ok?x:-1,ny=ok?y:-1;
+  if(nx!==drag.x||ny!==drag.y){drag.x=nx;drag.y=ny;ghost()}
+}
+function drop(e,cancel){
+  if(!drag)return;
+  const d=drag;drag=null;d.fl.remove();d.sl.classList.remove('up');
+  if(!cancel&&d.x>=0)place(d.i,d.x,d.y);else renderBoard();
+}
+tray.addEventListener('pointermove',move);
+tray.addEventListener('pointerup',e=>drop(e));
+tray.addEventListener('pointercancel',e=>drop(e,1));
+addEventListener('resize',()=>{if(st)renderTray()});
+
+function start(d){
+  sndBtn();applyTheme();LB.init();
+  const saved=(d&&d.st)||ls.get(GKEY,null);
+  if(saved&&saved.b&&saved.b.length===N*N&&!saved.over){st=Object.assign({swapUsed:0,lines:0,daily:0},saved);render();if(!st.tray.some(q=>q&&canFit(q.r)))setTimeout(end,450)}
+  else newGame();
+}
+if('serviceWorker' in navigator&&location.protocol==='https:'&&!window.claude)navigator.serviceWorker.register('sw.js').catch(()=>{});
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>({st}));
+hot?.ready?hot.ready(start):start(hot?.data??{});
 }
 </script>
-
-<script>if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude/.test(location.hostname)){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}</script>
 </body>
 </html>
