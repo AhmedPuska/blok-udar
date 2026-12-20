@@ -9,159 +9,226 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <title>Blok udar</title>
-<meta name="claude:search" content="Puzzle game in the style of Block Blast: drag colourful block pieces onto an 8×8 board and fill rows or columns to clear them. Endless score mode: the pieces get bigger and more awkward as your score climbs, and the game ends when no piece fits. Dark housing with bright, high-contrast blocks, sound, an undo and a piece swap per game, a daily goal with streaks, medals, unlockable colour themes, statistics, an optional online leaderboard and a saved game in progress.">
+<meta name="claude:search" content="Puzzle game in the style of Block Blast: drag colourful block pieces onto an 8×8 board and fill rows or columns to clear them. Classic endless mode that starts on a half-filled board, with combo streaks, worlds whose colours and block skins change as the score climbs, and big celebrations; plus a 50-level adventure with score targets. Daily goal with streaks, medals, statistics, a rescue with a countdown and an optional online leaderboard.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#1b2030;--hud:#0f121c;--brd:#0b0d15;--cell:#232838;--ink:#f3f5fb;--mut:#9aa3bd;--y:#ffd60a;--bw:max(280px,min(92vw,440px,calc(100dvh - 300px)))}
+:root{color-scheme:dark;--bg:#1b2030;--brd:#0b0d15;--cell:#232838;--ink:#f3f5fb;--mut:#9aa3bd;--y:#ffd60a;--card:#262c40;--bw:max(280px,min(92vw,440px,calc(100dvh - 330px)))}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;min-height:100dvh;background:var(--bg);background-image:linear-gradient(90deg,rgba(255,255,255,.025) 50%,transparent 50%),linear-gradient(rgba(255,255,255,.025) 50%,transparent 50%);background-size:72px 72px;color:var(--ink);font:600 16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;-webkit-user-select:none;user-select:none;touch-action:manipulation}
-header{display:flex;align-items:center;justify-content:space-between;gap:10px;width:calc(var(--bw) + 32px);max-width:100%;margin:0 auto;padding:14px 16px 8px}
-h1{white-space:nowrap;font:400 clamp(24px,7vw,42px)/1.05 'Lilita One',system-ui,sans-serif;margin:0;color:var(--y)}
-.acts{display:flex;gap:8px}
+body{margin:0;min-height:100dvh;background:var(--bg);color:var(--ink);font:600 16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;-webkit-user-select:none;user-select:none;touch-action:manipulation;transition:background-color .8s}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;background-image:linear-gradient(90deg,rgba(255,255,255,.03) 50%,transparent 50%),linear-gradient(rgba(255,255,255,.03) 50%,transparent 50%);background-size:72px 72px}
 button{font:400 17px 'Lilita One',system-ui,sans-serif;border:0;border-radius:14px;padding:8px 14px;min-height:44px;min-width:44px;cursor:pointer;background:#343b54;color:var(--ink);box-shadow:0 4px 0 #161a27;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
-.acts button{padding:8px 11px}
 button:active{transform:translateY(3px);box-shadow:0 1px 0 #161a27}
 button:focus-visible{outline:3px solid var(--y);outline-offset:2px}
 button:disabled{opacity:.35;cursor:default;transform:none}
-button.y{background:var(--y);color:#1b1500;box-shadow:0 4px 0 #a88a00}
-button svg{width:22px;height:22px;fill:currentColor}
-main{display:grid;gap:14px;justify-items:center;padding:0 16px 24px}
-.hud{width:var(--bw);background:var(--hud);border-radius:18px;padding:10px 14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;box-shadow:0 6px 0 #080a10}
-.big{font:400 30px/1 'Lilita One',system-ui,sans-serif;text-align:center}
-.big small,.sc small{display:block;font:800 13px/1.3 Nunito,sans-serif;color:var(--mut)}
-.sc{display:grid;gap:5px}
-.sc b{font:400 34px/1 'Lilita One',system-ui,sans-serif}
-.bar{height:10px;background:var(--cell);border-radius:8px;overflow:hidden}
-.bar i{display:block;height:100%;width:0;background:var(--y);border-radius:8px;transition:width .35s}
+button.y{background:var(--y);color:#141000;box-shadow:0 4px 0 rgba(0,0,0,.45)}
+button svg{width:22px;height:22px;fill:currentColor;flex:none}
+header{position:relative;display:flex;align-items:center;justify-content:space-between;width:calc(var(--bw) + 32px);max-width:100%;margin:0 auto;padding:12px 16px 0}
+.crown{display:flex;align-items:center;gap:6px;font:400 22px/1 'Lilita One',system-ui,sans-serif;color:var(--y)}
+.crown svg{width:30px;height:30px;fill:var(--y)}
+.gear{background:none;box-shadow:none;color:var(--mut)}
+.gear svg{width:30px;height:30px}
+.score{position:relative;text-align:center;margin:0 auto;width:var(--bw)}
+.score b{display:block;font:400 clamp(48px,14vw,68px)/1.05 'Lilita One',system-ui,sans-serif;background:linear-gradient(90deg,#5eead4,#a78bfa,#f472b6,#fbbf24,#5eead4);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+@keyframes shine{to{background-position:200% 0}}
+.score b.pop{animation:shine 6s linear infinite,pop .3s}
+@keyframes pop{50%{transform:scale(1.12)}}
+.meta{display:flex;align-items:center;gap:10px;width:var(--bw);margin:2px auto 0;font:800 13px/1.2 Nunito,sans-serif;color:var(--mut)}
+.meta .bar{flex:1;height:10px;background:rgba(0,0,0,.35);border-radius:8px;overflow:hidden}
+.meta .bar i{display:block;height:100%;width:0;background:var(--y);border-radius:8px;transition:width .35s}
+.meta .tgt{font:400 16px 'Lilita One',system-ui,sans-serif;color:var(--y)}
+main{display:grid;gap:12px;justify-items:center;padding:6px 16px 20px}
 .wrap{position:relative;width:var(--bw)}
-#board{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;padding:8px;background:var(--brd);border-radius:18px;aspect-ratio:1;box-shadow:0 6px 0 #05060a,inset 0 0 0 2px #2a3044}
-.cell{position:relative;border-radius:6px;background:var(--cell);box-shadow:inset 0 2px 0 rgba(0,0,0,.35)}
-.cell.f{background:var(--k);box-shadow:inset 0 -4px 0 rgba(0,0,0,.28),inset 0 3px 0 rgba(255,255,255,.45),0 0 0 1px rgba(0,0,0,.4)}
-.cell.g{background:color-mix(in srgb,var(--k) 45%,var(--cell));box-shadow:inset 0 0 0 2px var(--k)}
-.cell.hot::after{content:'';position:absolute;inset:0;border-radius:6px;background:rgba(255,255,255,.4)}
-.cell.boom{animation:boom .26s ease-out forwards;z-index:2}
-@keyframes boom{40%{transform:scale(1.18);filter:brightness(1.9)}100%{transform:scale(.15);opacity:0}}
-.wrap.shake{animation:shake .3s}
-@keyframes shake{25%{transform:translate(-4px,2px)}50%{transform:translate(4px,-2px)}75%{transform:translate(-2px,1px)}}
-.fx{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);font:400 clamp(24px,6vw,34px)/1.1 'Lilita One',system-ui,sans-serif;color:var(--y);text-shadow:0 3px 0 #000,0 0 14px rgba(0,0,0,.6);white-space:nowrap;pointer-events:none;animation:up 1s ease-out forwards;z-index:5}
-@keyframes up{0%{opacity:0;transform:translate(-50%,-30%) scale(.7)}20%{opacity:1;transform:translate(-50%,-50%) scale(1.08)}100%{opacity:0;transform:translate(-50%,-140%)}}
-.tray{width:var(--bw);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;height:clamp(96px,calc(var(--bw)*.32),136px)}
-.slot{display:grid;place-items:center;background:#151927;border-radius:16px;touch-action:none;cursor:grab;overflow:hidden;box-shadow:inset 0 0 0 2px #262c40}
-.slot.no .pc{opacity:.28;filter:grayscale(.7)}
-.slot.up .pc{visibility:hidden}
-.pc{display:grid}
-.pc b,.pcf b{border-radius:4px}
-.pcf b{border-radius:6px}
+#board{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;padding:8px;background:var(--brd);border-radius:18px;aspect-ratio:1;box-shadow:0 6px 0 rgba(0,0,0,.45),inset 0 0 0 2px rgba(255,255,255,.06);transition:background-color .8s}
+.cell{position:relative;border-radius:6px;background:var(--cell);box-shadow:inset 0 2px 0 rgba(0,0,0,.35);transition:background-color .8s}
+/* block skins */
+.cell.f,.blk{background:var(--k);box-shadow:inset 0 -4px 0 rgba(0,0,0,.28),inset 0 3px 0 rgba(255,255,255,.45),0 0 0 1px rgba(0,0,0,.4);border-radius:6px}
+[data-skin=gem] .cell.f,[data-skin=gem] .blk{background:conic-gradient(from 45deg,color-mix(in srgb,var(--k) 60%,#fff) 0 25%,var(--k) 0 50%,color-mix(in srgb,var(--k) 62%,#000) 0 75%,color-mix(in srgb,var(--k) 80%,#000) 0);box-shadow:inset 0 0 0 calc(var(--s,40px)*.2) transparent}
+[data-skin=gem] .cell.f::after,[data-skin=gem] .blk::after{content:'';position:absolute;inset:20%;background:var(--k);border-radius:2px}
+[data-skin=dot] .cell.f,[data-skin=dot] .blk{background:radial-gradient(circle,color-mix(in srgb,var(--k) 75%,#fff) 0 12%,var(--k) 13% 33%,color-mix(in srgb,var(--k) 60%,#000) 34% 37%,transparent 38%),#f7efe4;box-shadow:inset 0 -4px 0 rgba(120,80,40,.35),inset 0 0 0 2px #e6c9a0}
+[data-skin=glass] .cell.f,[data-skin=glass] .blk{background:linear-gradient(160deg,rgba(255,255,255,.35),transparent 45%),color-mix(in srgb,var(--k) 55%,transparent);box-shadow:inset 0 0 0 3px var(--k)}
+[data-skin=mono] .cell.f,[data-skin=mono] .blk{background:linear-gradient(180deg,color-mix(in srgb,var(--y) 70%,#fff),var(--y) 45%,color-mix(in srgb,var(--y) 70%,#000));box-shadow:inset 0 -4px 0 rgba(0,0,0,.25),inset 0 3px 0 rgba(255,255,255,.5),0 0 0 1px rgba(0,0,0,.4)}
+.blk{position:relative;display:block}
 b.e{visibility:hidden!important}
+.cell.f{position:relative}
+.cell.g{background:color-mix(in srgb,var(--k) 45%,var(--cell));box-shadow:inset 0 0 0 2px var(--k)}
+.cell.hot::before{content:'';position:absolute;inset:0;border-radius:6px;background:rgba(255,255,255,.42);z-index:2}
+.cell.boom{animation:boom .28s ease-out forwards;z-index:3}
+@keyframes boom{40%{transform:scale(1.2);filter:brightness(2)}100%{transform:scale(.1);opacity:0}}
+.wrap.shake{animation:shake .32s}
+@keyframes shake{25%{transform:translate(-5px,2px)}50%{transform:translate(5px,-2px)}75%{transform:translate(-2px,1px)}}
+.fx{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);text-align:center;font:400 clamp(26px,7vw,40px)/1.05 'Lilita One',system-ui,sans-serif;color:#fff;text-shadow:0 4px 0 #000,0 0 18px rgba(0,0,0,.7);white-space:nowrap;pointer-events:none;animation:up 1.1s ease-out forwards;z-index:6}
+.fx small{display:block;font-size:.6em;color:var(--y)}
+.fx.big{font-size:clamp(40px,12vw,64px);color:var(--y)}
+@keyframes up{0%{opacity:0;transform:translate(-50%,-30%) scale(.6)}18%{opacity:1;transform:translate(-50%,-50%) scale(1.1)}75%{opacity:1}100%{opacity:0;transform:translate(-50%,-120%)}}
+.conf{position:fixed;width:10px;height:14px;z-index:25;pointer-events:none;border-radius:2px;animation:fall var(--t,1.4s) cubic-bezier(.2,.6,.4,1) forwards}
+@keyframes fall{0%{transform:translate(0,0) rotate(0)}100%{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:0}}
+.badge{position:absolute;right:6px;top:-14px;z-index:4;background:var(--y);color:#141000;font:400 15px/1 'Lilita One',system-ui,sans-serif;padding:6px 10px;border-radius:12px;box-shadow:0 3px 0 rgba(0,0,0,.4);transition:transform .2s}
+.badge[hidden]{display:none}
+.tray{width:var(--bw);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;height:clamp(100px,calc(var(--bw)*.34),150px)}
+.slot{display:grid;place-items:center;border-radius:16px;touch-action:none;cursor:grab;overflow:hidden}
+.slot.no .pc{opacity:.3;filter:grayscale(.8)}
+.slot.up .pc{visibility:hidden}
+.pc,.pcf{display:grid}
 .float{position:fixed;left:0;top:0;z-index:20;pointer-events:none;filter:drop-shadow(0 10px 12px rgba(0,0,0,.6))}
-.tip{width:var(--bw);margin:0;font-size:14px;text-align:center;color:var(--mut)}
-.ov{position:fixed;inset:0;z-index:30;display:none;place-items:center;padding:16px;background:rgba(5,6,12,.7)}
+.tools{width:var(--bw);display:flex;gap:10px}
+.tools button{flex:1;font-size:16px;background:rgba(0,0,0,.28);box-shadow:none}
+.tools button b{font:800 12px Nunito,sans-serif;background:rgba(255,255,255,.12);border-radius:8px;padding:1px 7px}
+.toast{position:fixed;left:50%;top:16px;transform:translateX(-50%);z-index:40;background:var(--y);color:#141000;font:400 18px 'Lilita One',system-ui,sans-serif;padding:10px 18px;border-radius:14px;box-shadow:0 4px 0 rgba(0,0,0,.4);animation:tin 2.8s forwards;white-space:nowrap}
+@keyframes tin{0%{opacity:0;transform:translate(-50%,-20px)}10%,85%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,-10px)}}
+.ov{position:fixed;inset:0;z-index:30;display:none;place-items:center;padding:16px;background:rgba(5,6,12,.72)}
 .ov.on{display:grid}
-.card{width:min(440px,100%);max-height:92dvh;overflow:auto;background:#262c40;color:var(--ink);border-radius:22px;padding:22px 18px;text-align:center;box-shadow:0 8px 0 #0b0d15}
+.card{width:min(440px,100%);max-height:94dvh;overflow:auto;background:var(--card);color:var(--ink);border-radius:22px;padding:22px 18px;text-align:center;box-shadow:0 8px 0 rgba(0,0,0,.5)}
 .card h2{font:400 clamp(30px,7vw,38px)/1.05 'Lilita One',system-ui,sans-serif;margin:0 0 6px;color:var(--y)}
 .card p{margin:4px 0 14px}
-.card .num{font:400 56px/1 'Lilita One',system-ui,sans-serif;margin:10px 0 4px;color:var(--ink)}
-.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-.toast{position:fixed;left:50%;top:16px;transform:translateX(-50%);z-index:40;background:var(--y);color:#141000;font:400 18px 'Lilita One',system-ui,sans-serif;padding:10px 18px;border-radius:14px;box-shadow:0 4px 0 rgba(0,0,0,.4);animation:tin 2.6s forwards;white-space:nowrap}
-@keyframes tin{0%{opacity:0;transform:translate(-50%,-20px)}10%,85%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,-10px)}}
-.tools{width:var(--bw);display:flex;gap:10px;justify-content:center}
-.tools button{flex:1;font-size:16px}
-.tools button b{font:800 12px Nunito,sans-serif;background:rgba(0,0,0,.3);border-radius:8px;padding:1px 7px}
-.goal{width:var(--bw);margin:0;text-align:center;font-size:14px;color:var(--mut);background:rgba(0,0,0,.2);border-radius:12px;padding:6px 10px}
-.goal.ok{color:var(--y)}
+.card .num{font:400 60px/1 'Lilita One',system-ui,sans-serif;margin:8px 0 6px;color:var(--ink)}
 .mut{color:var(--mut);font-size:14px}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.col{display:grid;gap:12px}
+.col button{min-height:58px;font-size:22px}
 button.link{background:none;box-shadow:none;color:var(--mut);text-decoration:underline;font:700 15px Nunito,sans-serif;min-height:32px;padding:4px}
+.home{background:none;box-shadow:none;padding:8px 4px}
+.logo{font:400 clamp(54px,16vw,76px)/.95 'Lilita One',system-ui,sans-serif;margin:6px 0 4px;display:grid;justify-items:center}
+.logo span:first-child{color:#ff9f1c;text-shadow:0 5px 0 #a8500a}
+.logo span:last-child{color:#22d3ee;text-shadow:0 5px 0 #0c6c80}
+.logo-blocks{display:flex;gap:6px;justify-content:center;margin:10px 0 14px}
+.logo-blocks i{width:26px;height:26px;border-radius:6px;box-shadow:inset 0 -4px 0 rgba(0,0,0,.28),inset 0 3px 0 rgba(255,255,255,.45);animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.streak{font:400 20px 'Lilita One',system-ui,sans-serif;color:var(--y);margin:0 0 14px}
+.btn-c{background:#19b38a;box-shadow:0 5px 0 #0d6e54;color:#fff}
+.btn-a{background:#ff9f1c;box-shadow:0 5px 0 #a8500a;color:#fff}
+.btn-c small,.btn-a small{font:800 13px Nunito,sans-serif;opacity:.9;margin-left:6px}
+.ring{width:120px;height:120px;margin:6px auto 14px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--y) calc(var(--p)*1%),rgba(0,0,0,.35) 0);transition:background .2s}
+.ring span{width:96px;height:96px;border-radius:50%;background:var(--card);display:grid;place-items:center;font:400 48px 'Lilita One',system-ui,sans-serif;color:var(--y)}
+.badges{display:flex;gap:10px;justify-content:center;margin:0 0 14px}
+.badges div{background:rgba(0,0,0,.25);border-radius:14px;padding:8px 14px;min-width:110px}
+.badges small{display:block;color:var(--mut);font:800 12px Nunito,sans-serif}
+.badges b{font:400 26px 'Lilita One',system-ui,sans-serif;color:var(--y)}
 .tabs{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:10px 0 14px}
-.tabs button{font-size:14px;padding:6px 10px;min-height:40px;background:#1b2030}
+.tabs button{font-size:14px;padding:6px 10px;min-height:40px;background:rgba(0,0,0,.3);box-shadow:none}
 .tabs button.cur{background:var(--y);color:#141000}
 .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.stats div{background:#1b2030;border-radius:12px;padding:10px}
+.stats div{background:rgba(0,0,0,.25);border-radius:12px;padding:10px}
 .stats small{display:block;color:var(--mut);font:800 13px Nunito,sans-serif}
-.stats b{font:400 26px/1.1 'Lilita One',system-ui,sans-serif}
+.stats b{font:400 24px/1.1 'Lilita One',system-ui,sans-serif}
 .ach{display:grid;gap:6px;text-align:left}
-.ach div{background:#1b2030;border-radius:12px;padding:8px 12px;opacity:.45}
+.ach div{background:rgba(0,0,0,.25);border-radius:12px;padding:8px 12px;opacity:.45}
 .ach div.got{opacity:1;box-shadow:inset 4px 0 0 var(--y)}
 .ach b{display:block;font:400 17px 'Lilita One',system-ui,sans-serif}
 .ach small{color:var(--mut)}
-.themes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.themes button{display:grid;min-height:76px;gap:2px}
-.themes small{font:800 12px Nunito,sans-serif;opacity:.85}
 .lb{list-style:none;margin:0;padding:0;text-align:left;display:grid;gap:4px}
-.lb li{display:grid;grid-template-columns:2.2em minmax(0,1fr) auto;gap:8px;background:#1b2030;border-radius:10px;padding:7px 12px}
+.lb li{display:grid;grid-template-columns:2.2em minmax(0,1fr) auto;gap:8px;background:rgba(0,0,0,.25);border-radius:10px;padding:7px 12px}
 .lb li.me{box-shadow:inset 0 0 0 2px var(--y)}
 .lb b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .lb em{font-style:normal;font-weight:800;color:var(--y)}
+.set{display:grid;gap:8px;text-align:left}
+.set label{display:flex;justify-content:space-between;align-items:center;background:rgba(0,0,0,.25);border-radius:12px;padding:10px 14px;min-height:48px;font-weight:800}
+.set input{width:22px;height:22px;accent-color:var(--y)}
+.map{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;margin:10px 0 14px}
+.map button{aspect-ratio:1;min-height:0;min-width:0;padding:0;font-size:14px;border-radius:8px;background:rgba(0,0,0,.3);box-shadow:none;color:var(--mut)}
+.map button.done{background:#19b38a;color:#fff}
+.map button.cur{background:var(--y);color:#141000;box-shadow:0 0 0 3px #fff3}
+.map button:disabled{opacity:.35}
+.worlds{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:0 0 12px}
+.worlds i{width:24px;height:24px;border-radius:7px;box-shadow:inset 0 0 0 3px rgba(255,255,255,.15)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
-<body>
+<body data-skin="candy">
 <header>
-  <h1>Blok udar</h1>
-  <div class="acts">
-    <button id="bSnd" aria-label="Zvuk"></button>
-    <button id="bMenu">Meni</button>
-  </div>
+  <div class="crown" title="Rekord"><svg viewBox="0 0 24 24"><path d="M3 18h18l-1.6-10.2-4.9 4.2L12 5l-2.5 7-4.9-4.2z"/><rect x="3" y="19.5" width="18" height="2" rx="1"/></svg><span id="hBest">0</span></div>
+  <button class="home" id="bHome" aria-label="Početni ekran" title="Početni ekran"><svg viewBox="0 0 24 24" style="width:28px;height:28px;fill:var(--mut)"><path d="M12 3 2 12h3v8h5v-5h4v5h5v-8h3z"/></svg></button>
+  <button class="gear" id="bMenu" aria-label="Meni i postavke"><svg viewBox="0 0 24 24"><path d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.4 7.4 0 0 0-1.7-1L15 3.3h-4l-.4 2.6a7.4 7.4 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.6 7.6 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.4 7.4 0 0 0 1.7 1l.4 2.6h4l.4-2.6a7.4 7.4 0 0 0 1.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg></button>
 </header>
+<div class="score"><b id="hSc">0</b></div>
+<div class="meta" id="meta"><span id="mL"></span><div class="bar"><i id="hBar"></i></div><span class="tgt" id="mR"></span></div>
 <main>
-  <div class="hud">
-    <div class="sc"><small>Bodovi · <span id="hTier">težina 1</span></small><b id="hSc">0</b><div class="bar" title="Do sljedeće težine"><i id="hBar"></i></div></div>
-    <div class="big"><small>Rekord</small><span id="hBest">0</span></div>
-  </div>
-  <p class="goal" id="goal"></p>
-  <div class="wrap" id="wrap"><div id="board"></div></div>
+  <div class="wrap" id="wrap"><div class="badge" id="combo" hidden></div><div id="board"></div></div>
   <div class="tray" id="tray"></div>
   <div class="tools">
     <button id="bUndo" title="Vrati zadnji potez, jednom po igri"><svg viewBox="0 0 24 24"><path d="M12.5 8c-2.65 0-5.05 1-6.9 2.6L2 7v9h9l-3.62-3.62A7.9 7.9 0 0 1 12.5 10.5c3.54 0 6.55 2.31 7.6 5.5l2.37-.78A10.5 10.5 0 0 0 12.5 8z"/></svg>Vrati <b>1×</b></button>
     <button id="bSwap" title="Zamijeni ponuđene blokove, jednom po igri"><svg viewBox="0 0 24 24"><path d="M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4z"/></svg>Zamijeni <b>1×</b></button>
   </div>
-  <p class="tip">Prevuci blok na ploču. Popuni red ili kolonu da ga očistiš, a čišćenja zaredom daju combo. Svakih 150 bodova blokovi postaju veći i nezgodniji. Igra se sama pamti, pa možeš nastaviti kasnije.</p>
 </main>
 <div class="ov" id="ov"><div class="card" id="card"></div></div>
 
 <script>
 {
-const N=8,KEY='blokudar.best',SKEY='blokudar.sound',STEP=150,MAXD=40;
+const N=8,MAXD=40,LEVELS=50,DAILY=5000,WSTEP=10000;
 const $=i=>document.getElementById(i);
 const COL=['#ff4d5e','#ff9f1c','#ffd60a','#4ade80','#22d3ee','#4c8dff','#b06bff','#ff6ec7'];
+/* worlds: the look changes as the score climbs (classic) or every 10 levels (adventure) */
+const WORLDS=[
+ {name:'Noć',bg:'#1b2030',brd:'#0b0d15',cell:'#232838',acc:'#ffd60a',skin:'candy',card:'#262c40'},
+ {name:'Ocean',bg:'#0f3550',brd:'#06192a',cell:'#14334a',acc:'#5eead4',skin:'gem',card:'#16405c'},
+ {name:'Čokolada',bg:'#4a2c1f',brd:'#22130b',cell:'#3a2419',acc:'#fda4af',skin:'dot',card:'#583626'},
+ {name:'Kristal',bg:'#2a1b45',brd:'#120a22',cell:'#2c2046',acc:'#f0abfc',skin:'glass',card:'#352457'},
+ {name:'Zlato',bg:'#2b2414',brd:'#141008',cell:'#2f2818',acc:'#fbbf24',skin:'mono',card:'#3a3020'},
+ {name:'Kosmos',bg:'#101422',brd:'#05070d',cell:'#1a2036',acc:'#a5b4fc',skin:'gem',card:'#1d2440'}
+];
+
+/* ---------- shapes ---------- */
 const rot=r=>{const h=r.length,w=r[0].length,o=[];for(let x=0;x<w;x++){let s='';for(let y=h-1;y>=0;y--)s+=r[y][x];o.push(s)}return o};
 const flip=r=>r.map(s=>[...s].reverse().join(''));
 const vars=(r,m)=>{const o=[];let c=r;for(let k=0;k<(m?2:1);k++){for(let i=0;i<4;i++){if(!o.some(q=>q.join()===c.join()))o.push(c);c=rot(c)}c=flip(r)}return o};
 /* t: 0 small, 1 medium, 2 big/awkward; n: difficulty it unlocks at */
 const G=[
  {t:0,r:['#']},{t:0,r:['##']},{t:0,r:['###']},{t:0,r:['##','##']},{t:0,r:['#.','##']},
- {t:1,r:['####']},{t:1,r:['#..','###'],m:1},{t:1,r:['.#.','###']},{t:1,r:['##.','.##'],m:1},{t:1,r:['###','###']},
- {t:2,r:['#####']},{t:2,r:['###','###','###']},{t:2,r:['#..','#..','###']},{t:2,r:['#.#','###'],n:6},
- {t:2,r:['#.','.#'],n:10},{t:2,r:['.#.','###','.#.'],n:16},{t:2,r:['#..','.#.','..#'],n:24}
+ {t:1,r:['####']},{t:1,r:['#..','###'],m:1},{t:1,r:['.#.','###']},{t:1,r:['##.','.##'],m:1},{t:1,r:['###','###'],w:1.6},
+ {t:2,r:['#####']},{t:2,r:['###','###','###'],w:1.5},{t:2,r:['#..','#..','###']},{t:2,r:['#.#','###'],n:12,w:.6}
 ].map(g=>({...g,v:vars(g.r,g.m)}));
 
-/* difficulty from score */
-const lvl=s=>Math.min(MAXD,1+Math.floor(s/STEP));
-/* share of small / medium / big pieces at difficulty n (sums to 1) */
-function mix(n){
-  const f=(n-1)/(MAXD-1);           // 0 .. 1
-  const big=n<3?0:.08+.30*f;        // 8% -> 38%
-  const med=.30+.15*f;              // 30% -> 45%
-  return[1-big-med,med,big];
+/* difficulty grows with pieces placed (and with the level in adventure) */
+function lvl(){
+  const base=st.mode==='adv'?2+Math.floor(st.lv*.6):1;
+  return Math.min(MAXD,base+Math.floor(st.pieces/9));
 }
-const maxBig=n=>n>=30?2:1;          // big pieces allowed in one set of three
-
-/* "bag": every unlocked shape goes in, in proportion to the mix, then shuffled.
-   A shape can't come back until the bag is used up, so no long repeats. */
+function mix(n){const f=(n-1)/(MAXD-1),big=n<3?0:.08+.30*f,med=.30+.15*f;return[1-big-med,med,big]}
+const maxBig=n=>n>=30?2:1;
 function fillBag(n){
   const m=mix(n),av=G.map((g,i)=>({g,i})).filter(o=>(o.g.n||0)<=n&&m[o.g.t]>0);
-  const cnt=[0,0,0];av.forEach(o=>cnt[o.g.t]++);
+  const cnt=[0,0,0];av.forEach(o=>cnt[o.g.t]+=(o.g.w||1));
   const bag=[];
-  av.forEach(o=>{const k=Math.max(1,Math.round(m[o.g.t]/cnt[o.g.t]*40));for(let j=0;j<k;j++)bag.push(o.i)});
+  av.forEach(o=>{const k=Math.max(1,Math.round(m[o.g.t]*(o.g.w||1)/cnt[o.g.t]*40));for(let j=0;j<k;j++)bag.push(o.i)});
   for(let i=bag.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[bag[i],bag[j]]=[bag[j],bag[i]]}
   return bag;
 }
 
-let best=0,sound=true;
-try{best=+localStorage.getItem(KEY)||0;sound=localStorage.getItem(SKEY)!=='0'}catch(e){}
-const saveBest=()=>{try{localStorage.setItem(KEY,best)}catch(e){}};
+/* ---------- saved data ---------- */
+const ls={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+const dstr=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const today=()=>dstr(new Date());
+const yesterday=()=>{const d=new Date();d.setDate(d.getDate()-1);return dstr(d)};
+const fmt=n=>String(Math.floor(n)).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+let best=ls.get('blokudar.best2',null);if(best==null){best=+ls.get('blokudar.best',0)||0}
+let S=Object.assign({sound:true,vib:true},ls.get('blokudar.set',{}));
+try{if(localStorage.getItem('blokudar.sound')==='0')S.sound=false}catch(e){}
+let X=Object.assign({games:0,total:0,lines:0,bestCombo:0,bestLines:0,clean:0,streak:0,lastGoal:'',ach:{},adv:1,advDone:0},ls.get('blokudar.stats',{}));
+const saveX=()=>ls.set('blokudar.stats',X);
+const saveBest=()=>ls.set('blokudar.best2',best);
 
-let st=null,busy=0,drag=null;
+const ACH=[
+ ['prvi','Prvi korak','Završi prvu igru',()=>X.games>=1],
+ ['k1','Pet hiljada','5.000 bodova u klasičnoj igri',()=>best>=5000],
+ ['k3','Dvadeset hiljada','20.000 bodova u klasičnoj igri',()=>best>=20000],
+ ['k6','Majstor slaganja','50.000 bodova u klasičnoj igri',()=>best>=50000],
+ ['k10','Legenda','100.000 bodova u klasičnoj igri',()=>best>=100000],
+ ['c5','Lančana reakcija','Combo ×10',()=>X.bestCombo>=10],
+ ['c10','Nezaustavljiv','Combo ×25',()=>X.bestCombo>=25],
+ ['l3','Trostruki udar','Očisti 3 linije odjednom',()=>X.bestLines>=3],
+ ['l4','Megaudar','Očisti 4 linije odjednom',()=>X.bestLines>=4],
+ ['cl','Čista ploča','Isprazni cijelu ploču',()=>X.clean>=1],
+ ['w3','Putnik','Stigni do trećeg svijeta u jednoj igri',()=>X.world>=2],
+ ['g25','Uporan','Odigraj 25 igara',()=>X.games>=25],
+ ['ln','Rušitelj','Ukupno 500 očišćenih linija',()=>X.lines>=500],
+ ['a10','Avanturista','Pređi 10 nivoa avanture',()=>X.advDone>=10],
+ ['a50','Osvajač','Pređi svih 50 nivoa avanture',()=>X.advDone>=50],
+ ['s3','Tri dana zaredom','Dnevni cilj 3 dana zaredom',()=>X.streak>=3],
+ ['s7','Sedmica','Dnevni cilj 7 dana zaredom',()=>X.streak>=7]
+];
+function checkAch(){ACH.forEach(([id,name,,ok])=>{if(!X.ach[id]&&ok()){X.ach[id]=today();saveX();toast('Medalja: '+name)}})}
+
+let st=null,busy=0,drag=null,shownWorld=-1;
 const board=$('board'),tray=$('tray'),wrap=$('wrap');
 board.innerHTML='<div class="cell"></div>'.repeat(N*N);
 const cellEls=[...board.children];
@@ -169,7 +236,7 @@ tray.innerHTML=[0,1,2].map(i=>`<div class="slot" data-i="${i}"></div>`).join('')
 const slots=[...tray.children];
 
 const cellsOf=r=>{const o=[];r.forEach((s,y)=>[...s].forEach((c,x)=>{if(c==='#')o.push([x,y])}));return o};
-function fits(b,r,x,y){for(const[dx,dy]of cellsOf(r)){const X=x+dx,Y=y+dy;if(X<0||Y<0||X>=N||Y>=N||b[Y*N+X])return false}return true}
+function fits(b,r,x,y){for(const[dx,dy]of cellsOf(r)){const X2=x+dx,Y=y+dy;if(X2<0||Y<0||X2>=N||Y>=N||b[Y*N+X2])return false}return true}
 function canFit(r){for(let y=0;y<=N-r.length;y++)for(let x=0;x<=N-r[0].length;x++)if(fits(st.b,r,x,y))return true;return false}
 function full(b){const rs=[],cs=[];for(let i=0;i<N;i++){let R=1,C=1;for(let j=0;j<N;j++){if(!b[i*N+j])R=0;if(!b[j*N+i])C=0}if(R)rs.push(i);if(C)cs.push(i)}return{rs,cs}}
 const lineCells=({rs,cs})=>{const s=new Set();rs.forEach(y=>{for(let x=0;x<N;x++)s.add(y*N+x)});cs.forEach(x=>{for(let y=0;y<N;y++)s.add(y*N+x)});return s};
@@ -192,233 +259,282 @@ function solvable(b,ps,root){
   return false;
 }
 const rnd=a=>a[Math.floor(Math.random()*a.length)];
-function colours(){const c=COL.slice();for(let i=c.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[c[i],c[j]]=[c[j],c[i]]}return c}
-/* take three shapes from the bag (at most maxBig big ones), skipping ones that don't work */
+const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 function draw(n,bag){
   const lim=maxBig(n),out=[],used=[];let big=0;
-  for(let i=0;i<bag.length&&out.length<3;i++){
-    const g=G[bag[i]];if(g.t===2&&big>=lim)continue;
-    if(g.t===2)big++;out.push(g);used.push(i);
-  }
+  for(let i=0;i<bag.length&&out.length<3;i++){const g=G[bag[i]];if(g.t===2&&big>=lim)continue;if(g.t===2)big++;out.push(g);used.push(i)}
   return out.length===3?{gs:out,used}:null;
 }
 function deal(){
-  const top=lvl(st.score),cs=colours();
+  const top=lvl(),cs=shuf(COL.slice());
   if(!st.bag||st.bag.length<6||Math.abs((st.bagN||0)-top)>=3){st.bag=fillBag(top);st.bagN=top}
   for(let t=0;t<30;t++){
     const d=draw(top,st.bag);if(!d)break;
     const tr=d.gs.map((g,i)=>({r:rnd(g.v),k:cs[i]}));
     if(solvable(st.b,tr)){st.bag=st.bag.filter((_,i)=>!d.used.includes(i));st.tray=tr;return}
-    /* this set can't all be placed: move its first shape to the back and try again */
     st.bag.push(st.bag.splice(d.used[t%3],1)[0]);
   }
-  /* very tight board: fall back to easier sets until one works */
   for(let n=top-3;n>=1;n-=3){
     const b2=fillBag(Math.max(1,n));
-    for(let t=0;t<12;t++){const d=draw(n,b2.sort(()=>Math.random()-.5));if(!d)continue;const tr=d.gs.map((g,i)=>({r:rnd(g.v),k:cs[i]}));if(solvable(st.b,tr)){st.tray=tr;return}}
+    for(let t=0;t<12;t++){const d=draw(n,shuf(b2));if(!d)continue;const tr=d.gs.map((g,i)=>({r:rnd(g.v),k:cs[i]}));if(solvable(st.b,tr)){st.tray=tr;return}}
   }
   st.tray=[{r:['#'],k:cs[0]},{r:['#'],k:cs[1]},{r:['#'],k:cs[2]}];
 }
-/* ---------- saved data: game in progress, stats, medals, daily goal ---------- */
-const GKEY='blokudar.game',XKEY='blokudar.stats',TKEY='blokudar.theme';
-const ls={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
-const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
-const yesterday=()=>{const d=new Date();d.setDate(d.getDate()-1);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
-const DAILY=1000;
-let X=Object.assign({games:0,total:0,lines:0,bestCombo:0,bestLines:0,clean:0,streak:0,lastGoal:'',ach:{}},ls.get(XKEY,{}));
-const saveX=()=>ls.set(XKEY,X);
-const fmt=n=>String(Math.floor(n)).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
 
-const ACH=[
- ['prvi','Prvi korak','Završi prvu igru',()=>X.games>=1],
- ['k1','Hiljadarka','1.000 bodova u jednoj igri',()=>best>=1000],
- ['k3','Tri hiljade','3.000 bodova u jednoj igri',()=>best>=3000],
- ['k6','Majstor slaganja','6.000 bodova u jednoj igri',()=>best>=6000],
- ['k10','Legenda','10.000 bodova u jednoj igri',()=>best>=10000],
- ['c5','Lančana reakcija','Combo ×5',()=>X.bestCombo>=5],
- ['c10','Nezaustavljiv','Combo ×10',()=>X.bestCombo>=10],
- ['l3','Trostruki udar','Očisti 3 linije odjednom',()=>X.bestLines>=3],
- ['cl','Čista ploča','Isprazni cijelu ploču',()=>X.clean>=1],
- ['g25','Uporan','Odigraj 25 igara',()=>X.games>=25],
- ['ln','Rušitelj','Ukupno 500 očišćenih linija',()=>X.lines>=500],
- ['s3','Tri dana zaredom','Dnevni cilj 3 dana zaredom',()=>X.streak>=3],
- ['s7','Sedmica','Dnevni cilj 7 dana zaredom',()=>X.streak>=7]
-];
-function checkAch(){
-  ACH.forEach(([id,name,,ok])=>{if(!X.ach[id]&&ok()){X.ach[id]=today();saveX();toast('Medalja: '+name)}});
+/* start boards: a few nearly full rows and columns, like a puzzle waiting to be cleared */
+function mul(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function pattern(nr,nc,extra,seed){
+  const R=seed==null?Math.random:mul(seed),b=Array(N*N).fill(null);
+  const pick=(n,from)=>{const a=from.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a.slice(0,n)};
+  const all=[0,1,2,3,4,5,6,7],pal=pick(4,COL);
+  const gapC=pick(1+Math.floor(R()*2),all),gapR=pick(1+Math.floor(R()*2),all);
+  pick(nr,all.filter(y=>!gapR.includes(y))).forEach((y,i)=>{const k=pal[i%pal.length];for(let x=0;x<N;x++)if(!gapC.includes(x)&&!(R()<.12))b[y*N+x]={k}});
+  pick(nc,all.filter(x=>!gapC.includes(x))).forEach((x,i)=>{const k=pal[(i+2)%pal.length];for(let y=0;y<N;y++)if(!gapR.includes(y)&&!b[y*N+x]&&!(R()<.12))b[y*N+x]={k}});
+  for(let t=0,n=0;n<extra&&t<500;t++){const i=Math.floor(R()*N*N);if(!b[i]){b[i]={k:pal[Math.floor(R()*pal.length)]};n++}}
+  /* never start with a finished line */
+  let F=full(b);while(F.rs.length+F.cs.length){const L=[...lineCells(F)];b[L[Math.floor(R()*L.length)]]=null;F=full(b)}
+  return b;
 }
-const THEMES=[
- {id:'noc',name:'Noć',need:0,bg:'#1b2030',brd:'#0b0d15',cell:'#232838',acc:'#ffd60a'},
- {id:'ocean',name:'Ocean',need:1500,bg:'#0d2b3a',brd:'#051720',cell:'#123444',acc:'#5eead4'},
- {id:'ljub',name:'Ljubičasta',need:3000,bg:'#28193d',brd:'#120a1f',cell:'#2f2246',acc:'#f0abfc'},
- {id:'zlato',name:'Zlato',need:6000,bg:'#2a2213',brd:'#140f07',cell:'#322a19',acc:'#fbbf24'}
-];
-let theme=ls.get(TKEY,'noc');
-function applyTheme(){
-  const t=THEMES.find(t=>t.id===theme&&best>=t.need)||THEMES[0];theme=t.id;
-  const r=document.documentElement.style;r.setProperty('--bg',t.bg);r.setProperty('--brd',t.brd);r.setProperty('--cell',t.cell);r.setProperty('--y',t.acc);
-  document.querySelector('meta[name=theme-color]').content=t.bg;
+const target=n=>Math.round((400+n*200+n*n*8)/10)*10;
+
+function newGame(mode,lv){
+  mode=mode||'classic';
+  st={mode,lv:lv||0,b:mode==='adv'?pattern(Math.min(5,2+Math.floor(lv/12)),Math.min(3,Math.floor(lv/15)),Math.min(10,Math.floor(lv*.25)),lv*7919+3):pattern(2+Math.floor(Math.random()*2),Math.floor(Math.random()*2),0),
+    tray:[],score:0,shown:0,combo:0,miss:0,over:0,bag:null,bagN:0,pieces:0,undo:null,undoUsed:0,swapUsed:0,lines:0,daily:0,gLines:0,gCombo:0,world:mode==='adv'?Math.floor((lv-1)/10)%WORLDS.length:0};
+  shownWorld=-1;deal();closeOv();applyWorld(true);render();saveGame();
+}
+const saveGame=()=>{if(st&&!st.over)ls.set('blokudar.game2',st);else ls.del('blokudar.game2')};
+
+/* ---------- look ---------- */
+function applyWorld(silent){
+  const w=WORLDS[st.world%WORLDS.length],r=document.documentElement.style;
+  r.setProperty('--bg',w.bg);r.setProperty('--brd',w.brd);r.setProperty('--cell',w.cell);r.setProperty('--y',w.acc);r.setProperty('--card',w.card);
+  document.body.dataset.skin=w.skin;
+  const m=document.querySelector('meta[name=theme-color]');if(m)m.content=w.bg;
+  if(!silent&&shownWorld!==st.world){fx('Novi svijet',w.name,1);confetti(40);tone(523,.15);tone(659,.15,.1);tone(784,.25,.2)}
+  shownWorld=st.world;
 }
 
-function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.append(d);setTimeout(()=>d.remove(),2600)}
-const saveGame=()=>{if(st&&!st.over)ls.set(GKEY,st);else ls.del(GKEY)};
-
-function newGame(){
-  st={b:Array(N*N).fill(null),tray:[],score:0,combo:0,over:0,bag:null,bagN:0,undo:null,undoUsed:0,swapUsed:0,lines:0,daily:0};
-  deal();closeOv();render();saveGame();
-}
-
-/* sound + vibration */
+/* ---------- sound + vibration ---------- */
 let ac=null;
 function tone(f,d,when=0,type='triangle',vol=.12){
-  if(!sound)return;
+  if(!S.sound)return;
   try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();
     const t=ac.currentTime+when,o=ac.createOscillator(),g=ac.createGain();
     o.type=type;o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+d);
     o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d+.02)}catch(e){}
 }
-const buzz=p=>{if(sound)try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
-const sPlace=()=>tone(220,.08,0,'square',.05);
-const sClear=(L,c)=>{const base=440*Math.pow(2,Math.min(c-1,6)/12);for(let i=0;i<Math.min(L+1,5);i++)tone(base*[1,1.25,1.5,2,2.5][i],.18,i*.06);buzz(L>1?[30,40,60]:40)};
+const buzz=p=>{if(S.vib)try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
+const sPlace=()=>{tone(220,.07,0,'square',.05);buzz(8)};
+const sClear=(L,c)=>{const base=440*Math.pow(2,Math.min(c-1,12)/12);for(let i=0;i<Math.min(L+1,5);i++)tone(base*[1,1.25,1.5,2,2.5][i],.18,i*.06);buzz(L>1?[30,40,70]:40)};
 const sOver=()=>{[392,330,262,196].forEach((f,i)=>tone(f,.25,i*.14,'sawtooth',.06));buzz([80,60,120])};
-const IC={
- on:'<svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.47 4.47 0 0 0 2.5-4zM14 3.23v2.06a7 7 0 0 1 0 13.42v2.06A9 9 0 0 0 14 3.23z"/></svg>',
- off:'<svg viewBox="0 0 24 24"><path d="M16.5 12A4.5 4.5 0 0 0 14 8v2.18l2.45 2.45c.03-.2.05-.41.05-.63zM19 12c0 .94-.2 1.82-.54 2.64l1.51 1.51A8.8 8.8 0 0 0 21 12a9 9 0 0 0-7-8.77v2.06A7 7 0 0 1 19 12zM4.27 3 3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06a9 9 0 0 0 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4 9.91 6.09 12 8.18V4z"/></svg>'
-};
-function sndBtn(){$('bSnd').innerHTML=sound?IC.on:IC.off;$('bSnd').setAttribute('aria-label',sound?'Isključi zvuk':'Uključi zvuk')}
-$('bSnd').onclick=()=>{sound=!sound;try{localStorage.setItem(SKEY,sound?'1':'0')}catch(e){}sndBtn();if(sound)tone(660,.1)};
+const sWin=()=>{[523,659,784,1046].forEach((f,i)=>tone(f,.2,i*.1));buzz([40,40,40,40,120])};
 
-function renderBoard(){
-  st.b.forEach((c,i)=>{const e=cellEls[i];e.className='cell'+(c?' f':'');e.style.setProperty('--k',c?c.k:'')});
-}
-const bevel='box-shadow:inset 0 -4px 0 rgba(0,0,0,.28),inset 0 3px 0 rgba(255,255,255,.45),0 0 0 1px rgba(0,0,0,.4)';
+/* ---------- drawing ---------- */
+function renderBoard(){st.b.forEach((c,i)=>{const e=cellEls[i];e.className='cell'+(c?' f':'');e.style.setProperty('--k',c?c.k:'')})}
 function pieceHTML(q,s,g,cls){
   const w=q.r[0].length;
-  return`<div class="${cls}" style="display:grid;grid-template-columns:repeat(${w},${s}px);grid-auto-rows:${s}px;gap:${g}px">`+
-    q.r.map(row=>[...row].map(c=>c==='#'?`<b style="background:${q.k};${bevel}"></b>`:'<b class="e"></b>').join('')).join('')+'</div>';
+  return`<div class="${cls}" style="grid-template-columns:repeat(${w},${s}px);grid-auto-rows:${s}px;gap:${g}px;--s:${s}px">`+
+    q.r.map(row=>[...row].map(c=>c==='#'?`<b class="blk" style="--k:${q.k}"></b>`:'<b class="e"></b>').join('')).join('')+'</div>';
 }
 function renderTray(){
   slots.forEach((el,i)=>{
     const q=st.tray[i];el.classList.remove('up');
     if(!q){el.innerHTML='';el.classList.remove('no');return}
-    const w=q.r[0].length,h=q.r.length,box=Math.min(el.clientWidth,el.clientHeight)-18;
-    const s=Math.max(8,Math.min(24,Math.floor((box-3*4)/Math.max(w,h,3))));
+    const w=q.r[0].length,h=q.r.length,box=Math.min(el.clientWidth,el.clientHeight)-10;
+    const s=Math.max(10,Math.min(30,Math.floor((box-3*4)/Math.max(w,h,3))));
     el.innerHTML=pieceHTML(q,s,3,'pc');
     el.classList.toggle('no',!canFit(q.r));
   });
 }
+let countT=0;
+function showScore(){
+  const el=$('hSc'),to=st.score;cancelAnimationFrame(countT);
+  const from=st.shown||0;if(to===from){el.textContent=fmt(to);return}
+  el.classList.remove('pop');void el.offsetWidth;if(to-from>50)el.classList.add('pop');
+  const t0=performance.now(),d=Math.min(700,200+(to-from)/4);
+  const step=t=>{const p=Math.min(1,(t-t0)/d);el.textContent=fmt(from+(to-from)*(1-(1-p)**3));if(p<1)countT=requestAnimationFrame(step)};
+  countT=requestAnimationFrame(step);st.shown=to;
+}
 function render(){
-  renderBoard();renderTray();
-  const n=lvl(st.score);
-  $('hSc').textContent=fmt(st.score);$('hBest').textContent=fmt(Math.max(best,st.score));
-  $('hTier').textContent='težina '+n+(n>=MAXD?' (max)':'');
-  $('hBar').style.width=(n>=MAXD?100:(st.score%STEP)/STEP*100)+'%';
+  renderBoard();renderTray();showScore();
+  $('hBest').textContent=fmt(st.mode==='adv'?target(st.lv):Math.max(best,st.score));
+  if(st.mode==='adv'){
+    $('mL').textContent='Nivo '+st.lv;$('mR').textContent=fmt(target(st.lv));
+    $('hBar').style.width=Math.min(100,st.score/target(st.lv)*100)+'%';
+  }else{
+    const w=WORLDS[st.world%WORLDS.length],next=(Math.floor(st.score/WSTEP)+1)*WSTEP;
+    $('mL').textContent=w.name;$('mR').textContent=fmt(next);
+    $('hBar').style.width=(st.score%WSTEP)/WSTEP*100+'%';
+  }
+  const cb=$('combo');cb.hidden=st.combo<2;cb.textContent='Combo ×'+st.combo;
   $('bUndo').disabled=!st.undo||st.undoUsed||busy||st.over;
   $('bSwap').disabled=st.swapUsed||busy||st.over;
-  const done=X.lastGoal===today();
-  $('goal').innerHTML=done?`Dnevni cilj ispunjen · niz ${X.streak} ${X.streak===1?'dan':'dana'}`:`Dnevni cilj: ${fmt(DAILY)} bodova u jednoj igri${X.streak?` · niz ${X.streak} ${X.streak===1?'dan':'dana'}`:''}`;
-  $('goal').classList.toggle('ok',done);
 }
+function fx(t,sub,big){const d=document.createElement('div');d.className='fx'+(big?' big':'');d.textContent=t;if(sub){const s=document.createElement('small');s.textContent=sub;d.append(s)}wrap.append(d);setTimeout(()=>d.remove(),1100)}
+function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.append(d);setTimeout(()=>d.remove(),2800)}
+function confetti(n){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const r=board.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+  for(let i=0;i<n;i++){const c=document.createElement('i');c.className='conf';
+    const a=Math.random()*Math.PI*2,v=120+Math.random()*260;
+    c.style.cssText=`left:${cx}px;top:${cy}px;background:${rnd(COL)};--dx:${Math.cos(a)*v}px;--dy:${Math.sin(a)*v+200}px;--r:${Math.random()*720-360}deg;--t:${1+Math.random()*.8}s`;
+    document.body.append(c);setTimeout(()=>c.remove(),1900)}
+}
+const WORDS=['','','Dobro!','Odlično!','Fantastično!','Nevjerovatno!','Nestvarno!'];
 
-function fx(t){const d=document.createElement('div');d.className='fx';d.textContent=t;wrap.append(d);setTimeout(()=>d.remove(),1000)}
-
+/* ---------- moves ---------- */
+const LBON=[0,1,2.5,4.5,7,10,14,18];
 function place(i,x,y){
-  st.undo=JSON.parse(JSON.stringify({b:st.b,tray:st.tray,score:st.score,combo:st.combo,bag:st.bag,bagN:st.bagN,lines:st.lines}));
-  const q=st.tray[i],cs=cellsOf(q.r),before=lvl(st.score);
+  st.undo=JSON.parse(JSON.stringify({b:st.b,tray:st.tray,score:st.score,combo:st.combo,miss:st.miss,bag:st.bag,bagN:st.bagN,lines:st.lines,pieces:st.pieces,world:st.world}));
+  const q=st.tray[i],cs=cellsOf(q.r);
   cs.forEach(([dx,dy])=>{st.b[(y+dy)*N+x+dx]={k:q.k}});
-  st.tray[i]=null;
+  st.tray[i]=null;st.pieces++;
   const F=full(st.b),L=F.rs.length+F.cs.length;
   let gain=cs.length;
-  if(L){st.combo++;st.lines+=L;X.lines+=L;X.bestCombo=Math.max(X.bestCombo,st.combo);X.bestLines=Math.max(X.bestLines,L);
-    const g=Math.round(20*L*L*(1+.5*(st.combo-1)));gain+=g;fx('+'+g+(st.combo>1?'  combo ×'+st.combo:L>1?'  ×'+L+' linije':''));sClear(L,st.combo)}
-  else{st.combo=0;sPlace()}
+  if(L){
+    st.combo++;st.miss=0;st.lines+=L;X.lines+=L;
+    st.gCombo=Math.max(st.gCombo,st.combo);st.gLines=Math.max(st.gLines,L);
+    X.bestCombo=Math.max(X.bestCombo,st.combo);X.bestLines=Math.max(X.bestLines,L);
+    const g=Math.round(80*LBON[Math.min(L,7)]*(1+.5*(st.combo-1)));gain+=g;
+    if(L>=2)fx(WORDS[Math.min(L,6)],'+'+fmt(g)+(st.combo>1?' · combo ×'+st.combo:''),1);
+    else fx('+'+fmt(g),st.combo>1?'combo ×'+st.combo:'');
+    if(L>=2||st.combo>=5)confetti(L>=3?60:30);
+    sClear(L,st.combo);
+  }else{
+    st.miss++;if(st.miss>=3)st.combo=0;sPlace();
+  }
   st.score+=gain;
-  if(lvl(st.score)>before&&!L)fx('Težina '+lvl(st.score));
   if(!L){after();return}
   busy=1;renderBoard();
   if(L>1){wrap.classList.remove('shake');void wrap.offsetWidth;wrap.classList.add('shake')}
-  const hit=lineCells(F);
-  hit.forEach(j=>cellEls[j].classList.add('boom'));
+  const hit=lineCells(F);hit.forEach(j=>cellEls[j].classList.add('boom'));
   setTimeout(()=>{hit.forEach(j=>{st.b[j]=null});busy=0;
-    if(st.b.every(c=>!c)){st.score+=300;X.clean++;fx('Čista ploča! +300')}
-    after()},270);
+    if(st.b.every(c=>!c)){const g=Math.round(1000*(1+.2*st.combo));st.score+=g;X.clean++;fx('Čista ploča!','+'+fmt(g),1);confetti(80)}
+    after()},280);
 }
 function after(){
   if(st.tray.every(q=>!q))deal();
-  if(st.score>=DAILY&&!st.daily){st.daily=1;
-    if(X.lastGoal!==today()){X.streak=X.lastGoal===yesterday()?X.streak+1:1;X.lastGoal=today();toast('Dnevni cilj ispunjen! Niz: '+X.streak)}}
-  saveX();checkAch();
-  render();saveGame();
-  if(!st.tray.some(q=>q&&canFit(q.r)))setTimeout(end,450);
+  if(st.mode==='classic'){
+    const w=Math.floor(st.score/WSTEP);
+    if(w!==st.world){st.world=w;X.world=Math.max(X.world||0,w);applyWorld()}
+    if(st.score>=DAILY&&!st.daily){st.daily=1;
+      if(X.lastGoal!==today()){X.streak=X.lastGoal===yesterday()?X.streak+1:1;X.lastGoal=today();toast('Dnevni cilj ispunjen! Niz: '+X.streak+(X.streak===1?' dan':' dana'))}}
+  }
+  saveX();checkAch();render();saveGame();
+  if(st.mode==='adv'&&st.score>=target(st.lv))return setTimeout(winLevel,500);
+  if(!st.tray.some(q=>q&&canFit(q.r)))setTimeout(stuck,450);
 }
 function undo(){
   if(!st.undo||st.undoUsed||busy)return;
-  Object.assign(st,st.undo);st.undo=null;st.undoUsed=1;st.over=0;closeOv();render();saveGame();tone(330,.12);
+  stopRing();Object.assign(st,st.undo);st.undo=null;st.undoUsed=1;st.over=0;closeOv();applyWorld(true);render();saveGame();tone(330,.12);
 }
 function swap(){
   if(st.swapUsed||busy)return;
-  st.swapUsed=1;st.over=0;st.undo=null;deal();closeOv();render();saveGame();tone(520,.12);tone(780,.12,.08);
-  if(!st.tray.some(q=>q&&canFit(q.r)))setTimeout(end,450);
+  stopRing();st.swapUsed=1;st.over=0;st.undo=null;deal();closeOv();render();saveGame();tone(520,.12);tone(780,.12,.08);
+  if(!st.tray.some(q=>q&&canFit(q.r)))setTimeout(stuck,450);
 }
-function end(){
+
+/* ---------- out of space: rescue with a countdown ---------- */
+let ringT=0;
+function stopRing(){clearInterval(ringT);ringT=0}
+function stuck(){
   if(st.over||st.tray.some(q=>q&&canFit(q.r)))return;
-  st.over=1;
+  st.over=1;render();sOver();
   const canUndo=st.undo&&!st.undoUsed,canSwap=!st.swapUsed;
-  render();sOver();
-  if(canUndo||canSwap){
-    show(`<h2>Nema mjesta!</h2><p>Nijedan od preostalih blokova ne stane na ploču. Imaš još spas:</p>
-      <div class="row">${canSwap?'<button class="y" data-act="swap">Zamijeni blokove</button>':''}${canUndo?'<button data-act="undo">Vrati zadnji potez</button>':''}</div>
-      <p style="margin-top:14px"><button class="link" data-act="finish">Ne, završi igru</button></p>`,1);
-    return;
-  }
-  finish();
+  if(!canUndo&&!canSwap)return finish();
+  const T=8;let left=T;
+  show(`<h2>Nema mjesta!</h2><p class="mut">Iskoristi spas prije nego vrijeme istekne.</p>
+    <div class="ring" id="ring" style="--p:100"><span id="ringN">${T}</span></div>
+    <div class="row">${canSwap?'<button class="y" data-act="swap">Zamijeni blokove</button>':''}${canUndo?'<button data-act="undo">Vrati potez</button>':''}</div>
+    <p style="margin:12px 0 0"><button class="link" data-act="finish">Ne, završi</button></p>`);
+  stopRing();const t0=Date.now();
+  ringT=setInterval(()=>{const e=(Date.now()-t0)/1000;left=Math.max(0,T-e);
+    const r=$('ring');if(!r){stopRing();return}
+    r.style.setProperty('--p',left/T*100);$('ringN').textContent=Math.ceil(left);
+    if(left<=0){stopRing();finish()}},100);
 }
 function finish(){
-  st.over=1;
+  stopRing();st.over=1;
+  if(st.mode==='adv'){
+    ls.del('blokudar.game2');render();
+    return show(`<h2>Nivo ${st.lv}</h2><p class="num">${fmt(st.score)}</p><p>Trebalo je ${fmt(target(st.lv))} bodova. Probaj opet, nivo uvijek počinje istim rasporedom.</p>
+      <div class="row"><button class="y" data-go="${st.lv}">Pokušaj ponovo</button><button data-act="map">Mapa nivoa</button></div>`);
+  }
   const rec=st.score>best;if(rec){best=st.score;saveBest()}
-  X.games++;X.total+=st.score;saveX();checkAch();ls.del(GKEY);
-  render();
-  if(rec)LB.submit(best);
-  const next=THEMES.find(t=>t.need>best);
+  X.games++;X.total+=st.score;saveX();checkAch();ls.del('blokudar.game2');render();
+  if(rec){LB.submit(best);confetti(90);sWin()}
   show(`<h2>${rec?'Novi rekord!':'Kraj igre'}</h2>
     <p class="num">${fmt(st.score)}</p>
-    <p>${rec?'Prestigao si svoj stari rekord.':'Rekord: '+fmt(best)+' bodova'}<br><span class="mut">${st.lines} očišćenih linija${next?` · nova tema „${next.name}” na ${fmt(next.need)} bodova`:''}</span></p>
-    <div class="row"><button class="y" data-act="new">Igraj ponovo</button><button data-act="menu">Meni</button></div>`);
+    <div class="badges"><div><small>Najbolje čišćenje</small><b>${st.gLines} ${st.gLines===1?'linija':'linije'}</b></div><div><small>Najveći combo</small><b>×${st.gCombo}</b></div></div>
+    <p class="mut">${rec?'Prestigao si svoj stari rekord.':'Rekord: '+fmt(best)+' bodova'} · ${st.lines} očišćenih linija</p>
+    <div class="row"><button class="y" data-act="classic">Igraj ponovo</button><button data-act="home">Početna</button></div>`);
 }
-function show(h,keep){$('card').innerHTML=h;$('ov').classList.add('on');$('card').querySelector('button')?.focus()}
-function closeOv(){$('ov').classList.remove('on')}
+function winLevel(){
+  if(st.over)return;st.over=1;stopRing();
+  const n=st.lv;X.advDone=Math.max(X.advDone,n);X.adv=Math.min(LEVELS,Math.max(X.adv,n+1));
+  X.games++;saveX();checkAch();ls.del('blokudar.game2');render();confetti(100);sWin();
+  const fin=n>=LEVELS;
+  show(`<h2>${fin?'Sve si osvojio!':'Nivo '+n+' pređen!'}</h2><p class="num">${fmt(st.score)}</p>
+    <p class="mut">${fin?'Prešao si svih 50 nivoa avanture. Svaka čast!':'Sljedeći nivo traži '+fmt(target(n+1))+' bodova.'}</p>
+    <div class="row">${fin?'':`<button class="y" data-go="${n+1}">Sljedeći nivo</button>`}<button data-act="map">Mapa nivoa</button></div>`);
+}
 
-/* ---------- menu: stats, medals, themes, leaderboard ---------- */
+/* ---------- screens ---------- */
+function show(h){$('card').innerHTML=h;$('ov').classList.add('on');$('card').querySelector('button')?.focus()}
+function closeOv(){$('ov').classList.remove('on')}
+function home(){
+  const saved=ls.get('blokudar.game2',null),cont=saved&&!saved.over&&saved.b&&saved.pieces>0;
+  const done=X.lastGoal===today();
+  show(`<div class="logo"><span>Blok</span><span>udar</span></div>
+    <div class="logo-blocks">${COL.slice(0,6).map((c,i)=>`<i style="background:${c};animation-delay:${i*.12}s"></i>`).join('')}</div>
+    <p class="streak">${X.streak?`Dnevni niz ×${X.streak}`:'Dnevni cilj: '+fmt(DAILY)+' bodova'}${done?' · danas ispunjen':''}</p>
+    <div class="col">
+      ${cont?`<button class="y" data-act="cont">Nastavi ${saved.mode==='adv'?'nivo '+saved.lv:'igru'}<small style="font:800 13px Nunito;margin-left:6px">${fmt(saved.score)}</small></button>`:''}
+      <button class="btn-a" data-act="map">Avantura<small>nivo ${Math.min(X.adv,LEVELS)} od ${LEVELS}</small></button>
+      <button class="btn-c" data-act="classic">Klasična<small>rekord ${fmt(best)}</small></button>
+      <button data-act="menu">Rang lista i medalje</button>
+    </div>`);
+}
+function levelMap(){
+  const cells=[];for(let r=LEVELS/10-1;r>=0;r--)for(let c=0;c<10;c++){const n=r*10+c+1,ok=n<=X.adv;
+    cells.push(`<button data-go="${n}" class="${n<=X.advDone?'done':''} ${n===X.adv&&n>X.advDone?'cur':''}" ${ok?'':'disabled'}>${n}</button>`)}
+  show(`<h2>Avantura</h2><p class="mut">Skupi traženi broj bodova prije nego ploča ostane bez mjesta. Svakih 10 nivoa je novi svijet.</p>
+    <div class="worlds">${WORLDS.slice(0,5).map(w=>`<i title="${w.name}" style="background:${w.acc}"></i>`).join('')}</div>
+    <div class="map">${cells.join('')}</div>
+    <div class="row"><button class="y" data-go="${Math.min(X.adv,LEVELS)}">Igraj nivo ${Math.min(X.adv,LEVELS)}</button><button data-act="home">Nazad</button></div>`);
+}
 function menu(tab){
   tab=tab||'stat';
-  const tabs=[['stat','Statistika'],['ach','Medalje'],['tema','Teme'],['lb','Rang lista']];
+  const tabs=[['stat','Statistika'],['ach','Medalje'],['lb','Rang lista'],['set','Postavke']];
   let body='';
   if(tab==='stat'){
     const avg=X.games?Math.round(X.total/X.games):0;
-    body=`<div class="stats">${[['Rekord',fmt(best)],['Odigrane igre',fmt(X.games)],['Prosjek',fmt(avg)],['Očišćene linije',fmt(X.lines)],['Najveći combo','×'+X.bestCombo],['Dnevni niz',X.streak+(X.streak===1?' dan':' dana')]].map(([a,b])=>`<div><small>${a}</small><b>${b}</b></div>`).join('')}</div>`;
+    body=`<div class="stats">${[['Rekord',fmt(best)],['Odigrane igre',fmt(X.games)],['Prosjek',fmt(avg)],['Očišćene linije',fmt(X.lines)],['Najveći combo','×'+X.bestCombo],['Najbolje čišćenje',X.bestLines+' lin.'],['Avantura',X.advDone+' / '+LEVELS],['Dnevni niz',X.streak+(X.streak===1?' dan':' dana')]].map(([a,b])=>`<div><small>${a}</small><b>${b}</b></div>`).join('')}</div>`;
   }else if(tab==='ach'){
     const n=ACH.filter(a=>X.ach[a[0]]).length;
     body=`<p class="mut">${n} od ${ACH.length} osvojeno</p><div class="ach">${ACH.map(([id,name,desc])=>`<div class="${X.ach[id]?'got':''}"><b>${name}</b><small>${desc}</small></div>`).join('')}</div>`;
-  }else if(tab==='tema'){
-    body=`<p class="mut">Nove teme otključavaš boljim rekordom.</p><div class="themes">${THEMES.map(t=>{const ok=best>=t.need;return`<button data-theme="${t.id}" class="${t.id===theme?'cur':''}" ${ok?'':'disabled'} style="background:${t.bg};color:${t.acc};box-shadow:inset 0 0 0 3px ${t.id===theme?t.acc:t.cell}"><span>${t.name}</span><small>${ok?(t.id===theme?'odabrano':'odaberi'):'rekord '+fmt(t.need)}</small></button>`}).join('')}</div>`;
-  }else{
-    body=LB.html();
-  }
-  show(`<h2>Meni</h2><div class="tabs">${tabs.map(([id,l])=>`<button data-tab="${id}" class="${id===tab?'cur':''}">${l}</button>`).join('')}</div><div class="tabbody">${body}</div>
-    <div class="row" style="margin-top:16px">${st.over?'<button class="y" data-act="new">Nova igra</button>':'<button class="y" data-act="close">Nastavi igru</button><button data-act="ask">Nova igra</button>'}</div>`);
+  }else if(tab==='set'){
+    body=`<div class="set"><label>Zvuk<input type="checkbox" id="sSnd" ${S.sound?'checked':''}></label><label>Vibracija<input type="checkbox" id="sVib" ${S.vib?'checked':''}></label></div>`;
+  }else body=LB.html();
+  const inGame=st&&!st.over;
+  show(`<h2>Meni</h2><div class="tabs">${tabs.map(([id,l])=>`<button data-tab="${id}" class="${id===tab?'cur':''}">${l}</button>`).join('')}</div><div>${body}</div>
+    <div class="row" style="margin-top:16px">${inGame?'<button class="y" data-act="close">Nastavi igru</button>':''}<button data-act="home">Početna</button></div>`);
   if(tab==='lb')LB.load();
+  if(tab==='set'){$('sSnd').onchange=e=>{S.sound=e.target.checked;ls.set('blokudar.set',S);if(S.sound)tone(660,.1)};$('sVib').onchange=e=>{S.vib=e.target.checked;ls.set('blokudar.set',S);buzz(30)}}
 }
-$('ov').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.act;
+$('ov').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const a=b.dataset.act;
   if(b.dataset.tab)return menu(b.dataset.tab);
-  if(b.dataset.theme){theme=b.dataset.theme;ls.set(TKEY,theme);applyTheme();return menu('tema')}
-  if(a==='new')newGame();else if(a==='undo')undo();else if(a==='swap')swap();else if(a==='finish')finish();
-  else if(a==='menu')menu();else if(a==='close')closeOv();else if(a==='login')LB.login();else if(a==='logout')LB.logout();
-  else if(a==='ask')show(`<h2>Nova igra?</h2><p>Trenutna igra (${fmt(st.score)} bodova) se prekida.</p><div class="row"><button class="y" data-act="new">Da, kreni ispočetka</button><button data-act="close">Nastavi</button></div>`);
+  if(b.dataset.go){stopRing();return newGame('adv',+b.dataset.go)}
+  if(a==='classic'){stopRing();newGame('classic')}
+  else if(a==='cont'){const s=ls.get('blokudar.game2',null);if(s){st=s;st.shown=0;shownWorld=-1;closeOv();applyWorld(true);render();if(!st.tray.some(q=>q&&canFit(q.r)))setTimeout(stuck,450)}}
+  else if(a==='undo')undo();else if(a==='swap')swap();else if(a==='finish')finish();
+  else if(a==='map'){stopRing();levelMap()}else if(a==='home'){stopRing();home()}else if(a==='menu')menu();
+  else if(a==='close')closeOv();else if(a==='login')LB.login();else if(a==='logout')LB.logout();
 });
-$('bUndo').onclick=undo;$('bSwap').onclick=swap;$('bMenu').onclick=()=>menu();
+$('bUndo').onclick=undo;$('bSwap').onclick=swap;$('bMenu').onclick=()=>menu();$('bHome').onclick=()=>{if(!busy){saveGame();home()}};
 
-/* ---------- online leaderboard (Firebase, free plan) ----------
-   Paste your Firebase web config here to switch it on. Without it the game works fully offline. */
+/* ---------- online leaderboard (Firebase, free plan) ---------- */
 const FIREBASE_CONFIG={
   apiKey:"AIzaSyDucxg7s3rINjjsfTTKwxl_7q8cvs0dmOc",
   authDomain:"blok-udar.firebaseapp.com",
@@ -427,8 +543,9 @@ const FIREBASE_CONFIG={
   messagingSenderId:"977268966770",
   appId:"1:977268966770:web:5a38358caeaddca87049eb"
 };
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LB={
-  ok:false,user:null,rows:null,err:'',
+  ok:false,user:null,err:'',
   async init(){
     if(!FIREBASE_CONFIG||location.protocol==='file:')return;
     try{
@@ -436,58 +553,48 @@ const LB={
       await src('app');await src('auth');await src('firestore');
       firebase.initializeApp(FIREBASE_CONFIG);this.ok=true;
       firebase.auth().getRedirectResult().catch(()=>{});
-      firebase.auth().onAuthStateChanged(u=>{this.user=u;if(u&&best)this.submit(best);if($('lbBox'))this.load()});
+      firebase.auth().onAuthStateChanged(u=>{this.user=u;if(u&&best)this.submit(best);if($('lbBox'))menu('lb')});
     }catch(e){this.err='Rang lista radi u online verziji igre (na tvom linku), uz internet.'}
   },
-  login(){
-    const p=new firebase.auth.GoogleAuthProvider();
-    firebase.auth().signInWithPopup(p).catch(()=>firebase.auth().signInWithRedirect(p));
-  },
+  login(){const p=new firebase.auth.GoogleAuthProvider();firebase.auth().signInWithPopup(p).catch(()=>firebase.auth().signInWithRedirect(p))},
   logout(){firebase.auth().signOut();menu('lb')},
   async submit(score){
     if(!this.ok||!this.user)return;
-    try{
-      const ref=firebase.firestore().collection('scores').doc(this.user.uid),doc=await ref.get();
+    try{const ref=firebase.firestore().collection('scores').doc(this.user.uid),doc=await ref.get();
       if(doc.exists&&doc.data().best>=score)return;
-      await ref.set({name:(this.user.displayName||'Igrač').split(' ')[0].slice(0,20),best:Math.floor(score),updated:firebase.firestore.FieldValue.serverTimestamp()});
+      await ref.set({name:(this.user.displayName||'Igrač').split(' ')[0].slice(0,20),best:Math.min(999999,Math.floor(score)),updated:firebase.firestore.FieldValue.serverTimestamp()});
     }catch(e){}
   },
   html(){
-    if(!FIREBASE_CONFIG)return'<p class="mut">Rang lista još nije uključena. Kad igra bude postavljena na internet, ovdje ćeš vidjeti najbolje igrače i moći se prijaviti preko Googla.</p>';
     if(location.protocol==='file:')return'<p class="mut">Rang lista radi samo u online verziji igre.</p>';
     if(!this.ok)return`<p class="mut">${this.err||'Učitavam…'}</p>`;
-    const acc=this.user?`<p class="mut">Prijavljen kao ${esc(this.user.displayName||'')} · <button class="link" data-act="logout">odjava</button></p>`:'<p><button class="y" data-act="login">Prijavi se preko Googla</button></p><p class="mut">Prijavi se da se tvoj rekord upiše na listu.</p>';
+    const acc=this.user?`<p class="mut">Prijavljen kao ${esc(this.user.displayName||'')} · <button class="link" data-act="logout">odjava</button></p>`:'<p><button class="y" data-act="login">Prijavi se preko Googla</button></p><p class="mut">Prijavi se da se tvoj klasični rekord upiše na listu.</p>';
     return acc+'<div id="lbBox"><p class="mut">Učitavam…</p></div>';
   },
   async load(){
     if(!this.ok)return;
-    try{
-      const q=await firebase.firestore().collection('scores').orderBy('best','desc').limit(25).get();
-      const box=$('lbBox');if(!box)return;
-      let i=0;box.innerHTML='<ol class="lb">'+q.docs.map(d=>{i++;const r=d.data(),me=this.user&&d.id===this.user.uid;return`<li class="${me?'me':''}"><span>${i}.</span><b>${esc(r.name)}</b><em>${fmt(r.best|0)}</em></li>`}).join('')+'</ol>'+(q.empty?'<p class="mut">Još nema rezultata. Budi prvi!</p>':'');
+    try{const q=await firebase.firestore().collection('scores').orderBy('best','desc').limit(25).get();
+      const box=$('lbBox');if(!box)return;let i=0;
+      box.innerHTML='<ol class="lb">'+q.docs.map(d=>{i++;const r=d.data(),me=this.user&&d.id===this.user.uid;return`<li class="${me?'me':''}"><span>${i}.</span><b>${esc(r.name)}</b><em>${fmt(r.best|0)}</em></li>`}).join('')+'</ol>'+(q.empty?'<p class="mut">Još nema rezultata. Budi prvi!</p>':'');
     }catch(e){const box=$('lbBox');if(box)box.innerHTML='<p class="mut">Rang lista se ne može učitati.</p>'}
   }
 };
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-/* dragging */
+/* ---------- dragging ---------- */
 function pitch(){const a=cellEls[0].getBoundingClientRect(),b=cellEls[1].getBoundingClientRect();return{a,s:a.width,p:b.left-a.left}}
 function ghost(){
-  renderBoard();
-  if(!drag||drag.x<0)return;
+  renderBoard();if(!drag||drag.x<0)return;
   const{q,x,y}=drag,tmp=st.b.slice();
   cellsOf(q.r).forEach(([dx,dy])=>{const j=(y+dy)*N+x+dx;tmp[j]={k:q.k};cellEls[j].classList.add('g');cellEls[j].style.setProperty('--k',q.k)});
   lineCells(full(tmp)).forEach(j=>cellEls[j].classList.add('hot'));
 }
 tray.addEventListener('pointerdown',e=>{
   const sl=e.target.closest('.slot');if(!sl||busy||!st||st.over||drag)return;
-  const i=+sl.dataset.i,q=st.tray[i];if(!q)return;
-  e.preventDefault();
+  const i=+sl.dataset.i,q=st.tray[i];if(!q)return;e.preventDefault();
   const m=pitch(),g=m.p-m.s,w=q.r[0].length*m.p-g,h=q.r.length*m.p-g;
   const fl=document.createElement('div');fl.className='float';fl.innerHTML=pieceHTML(q,m.s,g,'pcf');document.body.append(fl);
   drag={i,q,fl,w,h,m,lift:e.pointerType==='mouse'?h/2:h+Math.max(28,m.s),x:-1,y:-1,sl};
-  sl.classList.add('up');
-  try{sl.setPointerCapture(e.pointerId)}catch(_){}
+  sl.classList.add('up');try{sl.setPointerCapture(e.pointerId)}catch(_){}
   move(e);
 });
 function move(e){
@@ -499,8 +606,7 @@ function move(e){
   if(nx!==drag.x||ny!==drag.y){drag.x=nx;drag.y=ny;ghost()}
 }
 function drop(e,cancel){
-  if(!drag)return;
-  const d=drag;drag=null;d.fl.remove();d.sl.classList.remove('up');
+  if(!drag)return;const d=drag;drag=null;d.fl.remove();d.sl.classList.remove('up');
   if(!cancel&&d.x>=0)place(d.i,d.x,d.y);else renderBoard();
 }
 tray.addEventListener('pointermove',move);
@@ -508,13 +614,16 @@ tray.addEventListener('pointerup',e=>drop(e));
 tray.addEventListener('pointercancel',e=>drop(e,1));
 addEventListener('resize',()=>{if(st)renderTray()});
 
+/* ---------- start ---------- */
 function start(d){
-  sndBtn();applyTheme();LB.init();
-  const saved=(d&&d.st)||ls.get(GKEY,null);
-  if(saved&&saved.b&&saved.b.length===N*N&&!saved.over){st=Object.assign({swapUsed:0,lines:0,daily:0},saved);render();if(!st.tray.some(q=>q&&canFit(q.r)))setTimeout(end,450)}
-  else newGame();
+  LB.init();
+  const saved=(d&&d.st)||ls.get('blokudar.game2',null);
+  if(saved&&saved.b&&saved.b.length===N*N&&!saved.over){st=saved;st.shown=0}
+  else{newGame('classic');}
+  applyWorld(true);render();
+  if(!(d&&d.st))home();
 }
-if('serviceWorker' in navigator&&location.protocol==='https:'&&!window.claude)navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker' in navigator&&location.protocol==='https:'&&location.hostname.endsWith('github.io'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 const hot=window.claude?.hot;
 hot?.snapshot?.(()=>({st}));
 hot?.ready?hot.ready(start):start(hot?.data??{});
